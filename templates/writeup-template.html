@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>$pagetitle$ · Matthew Ong</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css">
+$for(css)$
+  <link rel="stylesheet" href="$css$">
+$endfor$
+$for(header-includes)$
+  $header-includes$
+$endfor$
+$if(math)$
+  $math$
+$endif$
+</head>
+
+<body>
+$for(include-before)$
+  $include-before$
+$endfor$
+
+<nav class="back-nav">
+  <div class="container">
+    <a href="/" class="back-link">&#8592; Back to portfolio</a>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+$if(category)$
+    <p class="eyebrow">$category$</p>
+$endif$
+    <h1>$title$$if(subtitle)$<br><span class="subtitle">$subtitle$</span>$endif$</h1>
+    <p class="meta">
+      <span>Matthew Ong</span>$if(date)$ &middot; <span>$date$</span>$endif$ $if(data-source)$ &middot; <span>$data-source$</span>$endif$
+    </p>
+$if(tools)$
+    <div class="tool-badges">
+$for(tools)$
+      <span class="badge">$tools$</span>
+$endfor$
+    </div>
+$endif$
+  </div>
+</header>
+
+<main class="container container--prose">
+  $body$
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>Matthew Ong &middot; Real Estate &amp; Economic Analysis</span>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/matthewong01" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span>&middot;</span>
+      <a href="https://github.com/matthewong01" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+$for(include-after)$
+  $include-after$
+$endfor$
+</body>
+</html>
