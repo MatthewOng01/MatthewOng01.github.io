@@ -1,0 +1,366 @@
+---
+title: "Market Study:"
+subtitle: "Single-Family Development in Portland, Texas"
+date: "2026-09-01"
+date-format: "MMMM YYYY"
+category: "Real Estate Market Research"
+tools:
+  - QGIS
+  - Market and Supply Analysis
+  - Data Analysis
+format:
+  html:
+    theme: none
+    template: writeup-template.html
+---
+
+Note: This was originally submitted as an assignment in my LDEV-664: Market Analysis course at Texas A&M
+
+## Executive Summary
+This study evaluates the potential for single-family development on a 117-acre site in Portland, Texas. The site has access to schools, parks, and services and lies across Nueces Bay from Corpus Christi. With roughly 2,100 single-family units in Portland’s development pipeline and uncertain delivery timelines, I recommend starting with 50 finished lots over three years. Actual home closings and the pace of competing deliveries would guide later phases.
+
+## Definition of market area
+
+![Subject property location in Portland, Texas](figures/subject-location.png){width=100%}
+
+The subject property is shown above in the black box. The property is an undeveloped 117-acre rectangle with direct access to roads. The terrain is level with moderate slope. The subject is within the city limits of Portland, Texas and San Patricio County, across the water from Corpus Christi. The property has access to utilities from the City of Portland with impact fees.
+
+Because of the relative size of Portland, San Patricio County is considered the Primary Market Area (PMA). San Patricio County is made up of several small cities, all of which are smaller than Portland. We assume, therefore, that Portland's economy has a great deal of influence on the relevant economic and demographic data for San Patricio County.
+
+The subject is located in the Water and Wastewater Tier II area and both the Memorial Gardens and Doyle watershed.
+
+### Locational amenities near the subject
+
+Although the Subject is located outside *downtown* Portland, it is still located near many important amenities.
+
+**Five-mile radius around the subject**
+
+![Amenities within five miles of the subject](figures/amenities-five-mile.png){width=100%}
+
+**2.5-mile radius around subject**
+
+![Amenities within 2.5 miles of the subject](figures/amenities-two-and-half-mile.png){width=100%}
+
+
+**Distance to specific amenities**
+
+
+::: {.data-table}
+
+  ---------------------------------------------------------------------------------------
+  **Amenity Type**                **Name**                         **Distance (miles)**
+  ------------------------------- -------------------------------- ----------------------
+  school                          W.C. Andrews Elementary School   1.128
+
+  school                          Gregory - Portland High School   1.232
+
+  park                            Briar Park                       1.479
+
+  park                            Hunt Municipal Park              1.52
+
+  school                          T.M. Clark Elementary School     1.795
+
+  school                          Gregory-Portland Middle School   1.796
+
+  park                            Chatwork Park                    1.813
+
+  pharmacies                      CVS Pharmacy                     2.06
+
+  restaurants                     Texas A1 Steaks & Seafood        2.135
+
+  pharmacies                      H-E-B Pharmacy                   2.152
+
+  Source: OpenStreetMap in QGIS                                    
+  ---------------------------------------------------------------------------------------
+
+:::
+
+
+The subject is specifically located very close to several schools, included the W.C. Andrews Elementary School and the Gregory-Portland High School. Many of these schools are within biking distance for students.
+
+**Distance to Nearest Schools**
+
+
+::: {.data-table}
+
+  ------------------------------------------------------------
+  Name                                      Distance (miles)
+  ----------------------------------------- ------------------
+  W.C. Andrews Elementary School            1.128
+
+  Gregory - Portland High School            1.232
+
+  T.M. Clark Elementary School              1.795
+
+  Gregory-Portland Middle School            1.796
+
+  Gregory-Portland Early Childhood Center   2.179
+
+  East Cliff Elementary School              2.615
+
+  Stephen F. Austin Elementary School       3.595
+
+  Ingleside High School                     7.86
+
+  Source: OpenStreetMap in QGIS             
+  ------------------------------------------------------------
+
+:::
+
+
+The subject is also located close to a number of pharmacies and a respectable distance to a major hospital. The H-E-B and Walmart Pharmacies are also within grocery stores for added convivence.
+
+**Distance to Nearest Pharmacies and Hospital**
+
+::: {.data-table}
+
++----------------------+---------------------------------------------------+------------------+
+| Amenity Type         | Name                                              | Distance (miles) |
++:====================:+==================================================:+==================+
+| pharmacies           | CVS Pharmacy                                      | 2.06             |
++----------------------+---------------------------------------------------+------------------+
+| pharmacies           | H-E-B Pharmacy                                    | 2.152            |
++----------------------+---------------------------------------------------+------------------+
+| pharmacies           | Walgreens                                         | 2.32             |
++----------------------+---------------------------------------------------+------------------+
+| pharmacies           | Walmart Pharmacy                                  | 2.479            |
++----------------------+---------------------------------------------------+------------------+
+| pharmacies           | CVS Pharmacy                                      | 2.485            |
++----------------------+---------------------------------------------------+------------------+
+| hospital             | PAM Specialty Hospital                            | 8.811            |
++----------------------+---------------------------------------------------+------------------+
+| pharmacies           | H-E-B Pharmacy                                    | 2.152            |
++----------------------+---------------------------------------------------+------------------+
+| Source: OpenStreetMap in QGIS                                            |                  |
++--------------------------------------------------------------------------+------------------+
+
+:::
+
+
+### Demographic analysis
+
+The population of the PMA is concentrated in small households, with households between one and three people making up 71 percent of the population.
+
+
+::: {.data-table}
+
++-----------------------+-----------------------+-----------------------+
+| Household Size        | Number                | Estimated Percentage  |
++:=====================:+=======================+======================:+
+| 1 Person Household    | 5,753                 | 23.20%                |
++-----------------------+-----------------------+-----------------------+
+| 2 Person Household    | 7,811                 | 31.50%                |
++-----------------------+-----------------------+-----------------------+
+| 3 Person Household    | 4,091                 | 16.50%                |
++-----------------------+-----------------------+-----------------------+
+| 4 Person Household    | 3,571                 | 14.40%                |
++-----------------------+-----------------------+-----------------------+
+| 5 Person Household    | 1,984                 | 8.00%                 |
++-----------------------+-----------------------+-----------------------+
+| 6 Person Household    | 992                   | 4.00%                 |
++-----------------------+-----------------------+-----------------------+
+| 7 + Person Household  | 595                   | 2.40%                 |
++-----------------------+-----------------------+-----------------------+
+| Total                 | 24,796                |                       |
++-----------------------+-----------------------+-----------------------+
+| Source: ESRI 2020 Data, provided by the San Patricio County EDC       |
++-----------------------------------------------------------------------+
+
+:::
+
+
+Among those households, almost are comprised of married couples -- 18 percent of whom have children. There is a noticeable proportion of single head-of-households.
+
+
+::: {.data-table}
+
++--------------------------------------------------------+-----------------------+
+| Household                                              | Estimated Percentage  |
++=======================+================================+=======================+
+| **Married Couple Households**                          | **49.50%**            |
++-----------------------+--------------------------------+-----------------------+
+|                       | With Own Children \<18         | 18.60%                |
++-----------------------+--------------------------------+-----------------------+
+|                       | Without Own Children \<18      | 31.00%                |
++-----------------------+--------------------------------+-----------------------+
+| **Cohabitating Couple Households**                     | **6.60%**             |
++-----------------------+--------------------------------+-----------------------+
+|                       | With Own Children \<18         | 2.90%                 |
++-----------------------+--------------------------------+-----------------------+
+|                       | Without Own Children \<18      | 3.80%                 |
++-----------------------+--------------------------------+-----------------------+
+| **No Spouse/Partner**                                  | **43.80%**            |
++-----------------------+--------------------------------+-----------------------+
+|                       | Living Alone                   | 36.00%                |
++-----------------------+--------------------------------+-----------------------+
+|                       | 65 Years and over              | 18.30%                |
++-----------------------+--------------------------------+-----------------------+
+|                       | With Own Children \<18         | 17.60%                |
++-----------------------+--------------------------------+-----------------------+
+|                       | Without Own Children \<18      | 19.40%                |
++-----------------------+--------------------------------+-----------------------+
+| Source: ESRI 2020 Data, provided by the San Patricio County EDC                |
++--------------------------------------------------------------------------------+
+
+:::
+
+
+Portland has an aging population. The distribution is already skewed older, but the percent change in age groups between 2024 and 2029 is striking, as shown in the right chart. The decline in children 0-14 is nearly identical to the projected increase of adults 65 and older.
+
+![Population age profile and projected change, 2024–2029](figures/population-age-profile.png){width=100%}
+
+Source: ESRI 2020 Data, provided by the San Patricio County EDC
+
+### Economic analysis
+
+Portland has a diversified and strong economic base. The majority of residents have a average income between \$50,000 and \$150,000, and income levels are projected to skew higher by 2029.
+
+![Household income distribution, 2024 and 2029](figures/household-income.png){width=100%}
+
+> Source: ESRI 2020 Data, provided by the San Patricio County EDC
+
+Among the residents of Portland, they are employed across industries.
+
+
+::: {.data-table}
+
+  -----------------------------------------------------------------
+             **Company**            **Industry**    **Employees**
+  --------------------------------- --------------- ---------------
+      Kiewit Offshore Services      Construction    2,500
+
+              Bay Ltd.              Construction    1,500
+
+            State Service           Government      1,500
+
+        Flint Hills Resources       Refining        1,000
+
+           Steel Dynamics           Manufacturing   950
+
+        Gregory Portland ISD        Education       729
+
+     Gulf Coast Growth Ventures     Chemical        670
+
+         San Patricio County        Government      541
+
+                 Oxy                Energy          375
+
+              Chemours              Manufacturing   350
+
+              Cheniere              Energy          350
+
+            Ingleside ISD           Education       339
+
+          Aransas Pass ISD          Education       265
+
+               Walmart              Retail          250
+
+   Source: San Patricio County EDC                   
+  -----------------------------------------------------------------
+
+:::
+
+
+Portland has a strong mix of industries among its largest employers, specifically in construction, manufacturing, and energy. This mix should make the economy resilient to business cycle shocks.
+
+#### WARN notices
+
+Under federal law, companies that employ at least 100 workers are required to provide notice if a planned lay-off will affect 50 or more workers, the lay-off makes up at least 33 percent of their workforce, or 500 or more workers are laid off at one time. There have been no WARN Notices filed with the Texas Workforce Commission for San Patricio County between January 1, 2012 and the date of this report.
+
+This provides evidence of the strength of local industry and companies within the Primary Market Area.
+
+#### Economic news
+
+> The PMA is experiencing economic expansion and investment. A few notable examples include:
+
+- In August 2026, development firm DRL Refineries secured financing to construct a massive \$1.2 billion oil refinery on 150 acres of agricultural land just south of Taft, roughly eight miles from Portland. The highly anticipated industrial project is expected to create 200 permanent jobs once operational.
+
+- In late 2025, regional healthcare provider Driscoll Children\'s Hospital acquired approximately 140 acres of land in Portland to construct a large-scale, multi-use medical campus. The master-planned site will accommodate freestanding emergency rooms, outpatient surgical facilities, senior living centers, and commercial retail storefronts. The total investment amount has not been disclosed.
+
+- In November 2025, commercial real estate filings revealed that national retailer TJ Maxx signed onto a new construction project located along US Highway 181 in Portland. The commercial infrastructure buildout is valued at an estimated \$140,000 in base construction costs, though final workforce hiring targets have not yet been released.
+
+- In February 2024, construction crews broke ground on the 5th & Elm Leisure & Entertainment District in Portland. The new 135,000-square-foot indoor and outdoor venue will feature local dining options, a flexible indoor hall, an artificial turf lawn, and an open-air concert stage capable of hosting community festivals. The total investment figures and exact job creation projections are not available.
+
+These investments, paired with the strong pipeline of single-family homes in development indicate that investors believe Portland will continue to grow and attract middle- to high-income residents.
+
+## Single-family supply overview
+
+### Current supply
+
+Portland currently has a diversified housing stock; although the majority -- 71 percent -- is single family homes.
+
+> Housing Types in Portland, Texas
+
+
+::: {.data-table}
+
++------------------------------------+----------------------------------+-------------------+
+| Housing Type                       | Estimated Percentage             | Approximate Units |
++:==================================:+=================================:+===================+
+| Single-Family (Detached)           | 71.2%                            | 6,082              |
++------------------------------------+----------------------------------+-------------------+
+| Multi-Family & Attached Structures | 28.8%                            | 2,460              |
++------------------------------------+----------------------------------+-------------------+
+| Total                              | 100%                             | 8,542              |
++------------------------------------+----------------------------------+-------------------+
+| Source: US Census 5-year ACS Estimates (2019-2024), Portland, TX      |                   |
++-----------------------------------------------------------------------+-------------------+
+
+:::
+
+
+A majority of residents in Portland and San Patricio County own their homes. This is roughly in line with national numbers.
+
+
+::: {.data-table}
+
++----------------------------------+----------------------------------------------+-------------------------+
+| Metric                           | Portland, TX                                 | San Patricio County     |
++==================================+==================================+===========+============+============+
+| Total Housing Units              | 8,542                                        | 31,759                  |
++----------------------------------+----------------------------------------------+-------------------------+
+| Homeownership Rate               | 63.10%                                       | 66.90%                  |
++----------------------------------+----------------------------------+-----------+------------+------------+
+| Source: US Census 5-year ACS Estimates (2019-2024), Portland, TX    |                        |            |
++---------------------------------------------------------------------+------------------------+------------+
+
+:::
+
+
+While home prices were surveyed as moderate in 2024, the share of home prices in the 300--400-thousand-dollar range is expected to reach 20 percent by 2029. The 500-749-thousand-dollar homes are also expected to make up ten percent of the housing stock in 2029. This may be due to appreciation and new housing stock entering the market at higher price points.
+
+![Value of owner-occupied homes, 2024 and 2029](figures/home-values.png){width=100%}
+
+> Source: ESRI 2020 Data, provided by the San Patricio County EDC
+
+### Future supply & Population Growth
+
+Beyond the current housing stock, there are roughly 2,100 single family housing units in the development pipeline. 
+
+There is no reliable, available data on the exact timeline for these developments. However, it is clear that there is a strong belief in the near- and long-term trajectory of Portland.
+
+The City of Portland estimates that it could add roughly 10,000 residents by 2030 based on its housing development pipeline. This estimate illustrates the scale of growth that planned development could accommodate. Gregory-Portland ISD projects roughly 1,000 additional students by 2030, pointing to growth in the district’s school-age population and supporting consideration of family-oriented housing near schools. I use the county population scenario to estimate potential household growth in Portland and evaluate how much of that growth might translate into demand for new single-family homes.
+
+San Patricio County, the primary market area, had an estimated population of 68,755 in 2020. Assuming 2% annual growth through 2030, the county would reach approximately 83,800 residents. 
+
+Under the county growth scenario, Portland could add roughly 7,500 residents between 2020 and 2030 if it captures half of San Patricio County’s population growth. The pace of new-home sales will depend on how much of that growth remains, how many households choose new single-family homes, and when competing units reach the market. That uncertainty supports starting with a limited first phase and using actual closings to guide later releases.
+
+## Development strategy
+
+I propose developing approximately 10 acres of the 117-acre site in Phase I, delivering 50 finished lots over three years. Portland has roughly 2,100 single-family units in the pipeline, and competing projects are at different stages of development. A limited first phase allows the project to enter the market while testing buyer demand before committing capital to the rest of the site.
+
+Phase I would include 35 lots with 45 feet of frontage and 15 lots with 65 feet of frontage. The smaller lots would give buyers an option for a more compact home, including older households looking to downsize. The wider lots would accommodate larger floor plans and custom or semi-custom homes. Proximity to schools supports marketing to families, while a small set of shared amenities could help distinguish the community from nearby subdivisions.
+
+::: {.data-table}
+| Lot Frontage | Proposed Price per Lot | Number of Lots |
+|:-------------|-----------------------:|---------------:|
+| 45 ft        | \$30,000–\$35,000      |             35 |
+| 65 ft        | \$42,000               |             15 |
+|  Total       |                        |             50 |
+:::
+
+Later phases would depend on observed home closings, remaining inventory, and the pace of competing deliveries. The underwriting assumes 25 home sales per year as a scenario to test against actual closings.
+
+
+### Conclusion
+The development strategy outlined above provides a phased approach to entering the Portland market, allowing for flexibility based on actual sales performance and market conditions. By starting with a limited number of lots, the project can gauge buyer demand and adjust subsequent phases accordingly. This approach mitigates risk while positioning the community to capitalize on projected population growth and housing demand in the area.

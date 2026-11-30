@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index copy_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index copy_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index copy_files/libs/quarto-html/popper.min.js"></script>
+<script src="index copy_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index copy_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index copy_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index copy_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index copy_files/libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="index copy_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Study: · Matthew Ong</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<nav class="back-nav">
+  <div class="container">
+    <a href="/" class="back-link">← Back to portfolio</a>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <p class="eyebrow">Real Estate Market Research</p>
+    <h1>Market Study:<br><span class="subtitle">Single-Family Development in Portland, Texas</span></h1>
+    <p class="meta">
+      <span>Matthew Ong</span> · <span>September 2026</span> 
+    </p>
+    <div class="tool-badges">
+      <span class="badge">QGIS</span>
+      <span class="badge">Market and Supply Analysis</span>
+      <span class="badge">Data Analysis</span>
+    </div>
+  </div>
+</header>
+
+<main class="container container--prose">
+  <p>Note: This was originally submitted as an assignment in my LDEV-664: Market Analysis course at Texas A&amp;M</p>
+  <h2 id="executive-summary" class="anchored">Executive Summary</h2>
+  <p>This study evaluates the potential for single-family development on a 117-acre site in Portland, Texas. The site has access to schools, parks, and services and lies across Nueces Bay from Corpus Christi. With roughly 2,100 single-family units in Portland’s development pipeline and uncertain delivery timelines, I recommend starting with 50 finished lots over three years. Actual home closings and the pace of competing deliveries would guide later phases.</p>
+  <h2 id="definition-of-market-area" class="anchored">Definition of market area</h2>
+  <div class="quarto-figure quarto-figure-center">
+  <figure>
+  <p><img src="figures/subject-location.png" class="img-fluid" style="width:100.0%"></p>
+  <figcaption>Subject property location in Portland, Texas</figcaption>
+  </figure>
+  </div>
+  <p>The subject property is shown above in the black box. The property is an undeveloped 117-acre rectangle with direct access to roads. The terrain is level with moderate slope. The subject is within the city limits of Portland, Texas and San Patricio County, across the water from Corpus Christi. The property has access to utilities from the City of Portland with impact fees.</p>
+  <p>Because of the relative size of Portland, San Patricio County is considered the Primary Market Area (PMA). San Patricio County is made up of several small cities, all of which are smaller than Portland. We assume, therefore, that Portland’s economy has a great deal of influence on the relevant economic and demographic data for San Patricio County.</p>
+  <p>The subject is located in the Water and Wastewater Tier II area and both the Memorial Gardens and Doyle watershed.</p>
+  <h3 id="locational-amenities-near-the-subject" class="anchored">Locational amenities near the subject</h3>
+  <p>Although the Subject is located outside <em>downtown</em> Portland, it is still located near many important amenities.</p>
+  <p><strong>Five-mile radius around the subject</strong></p>
+  <div class="quarto-figure quarto-figure-center">
+  <figure>
+  <p><img src="figures/amenities-five-mile.png" class="img-fluid" style="width:100.0%"></p>
+  <figcaption>Amenities within five miles of the subject</figcaption>
+  </figure>
+  </div>
+  <p><strong>2.5-mile radius around subject</strong></p>
+  <div class="quarto-figure quarto-figure-center">
+  <figure>
+  <p><img src="figures/amenities-two-and-half-mile.png" class="img-fluid" style="width:100.0%"></p>
+  <figcaption>Amenities within 2.5 miles of the subject</figcaption>
+  </figure>
+  </div>
+  <p><strong>Distance to specific amenities</strong></p>
+  <div class="data-table">
+  <table class="caption-top" style="width:98%;">
+  <colgroup>
+  <col style="width: 35%">
+  <col style="width: 36%">
+  <col style="width: 25%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th style="text-align: left;"><strong>Amenity Type</strong></th>
+  <th style="text-align: left;"><strong>Name</strong></th>
+  <th style="text-align: left;"><strong>Distance (miles)</strong></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: left;">school</td>
+  <td style="text-align: left;">W.C. Andrews Elementary School</td>
+  <td style="text-align: left;">1.128</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">school</td>
+  <td style="text-align: left;">Gregory - Portland High School</td>
+  <td style="text-align: left;">1.232</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">park</td>
+  <td style="text-align: left;">Briar Park</td>
+  <td style="text-align: left;">1.479</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">park</td>
+  <td style="text-align: left;">Hunt Municipal Park</td>
+  <td style="text-align: left;">1.52</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">school</td>
+  <td style="text-align: left;">T.M. Clark Elementary School</td>
+  <td style="text-align: left;">1.795</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">school</td>
+  <td style="text-align: left;">Gregory-Portland Middle School</td>
+  <td style="text-align: left;">1.796</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">park</td>
+  <td style="text-align: left;">Chatwork Park</td>
+  <td style="text-align: left;">1.813</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">pharmacies</td>
+  <td style="text-align: left;">CVS Pharmacy</td>
+  <td style="text-align: left;">2.06</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">restaurants</td>
+  <td style="text-align: left;">Texas A1 Steaks &amp; Seafood</td>
+  <td style="text-align: left;">2.135</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">pharmacies</td>
+  <td style="text-align: left;">H-E-B Pharmacy</td>
+  <td style="text-align: left;">2.152</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">Source: OpenStreetMap in QGIS</td>
+  <td style="text-align: left;"></td>
+  <td style="text-align: left;"></td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>The subject is specifically located very close to several schools, included the W.C. Andrews Elementary School and the Gregory-Portland High School. Many of these schools are within biking distance for students.</p>
+  <p><strong>Distance to Nearest Schools</strong></p>
+  <div class="data-table">
+  <table class="caption-top" style="width:85%;">
+  <colgroup>
+  <col style="width: 58%">
+  <col style="width: 26%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th style="text-align: left;">Name</th>
+  <th style="text-align: left;">Distance (miles)</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: left;">W.C. Andrews Elementary School</td>
+  <td style="text-align: left;">1.128</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">Gregory - Portland High School</td>
+  <td style="text-align: left;">1.232</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">T.M. Clark Elementary School</td>
+  <td style="text-align: left;">1.795</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">Gregory-Portland Middle School</td>
+  <td style="text-align: left;">1.796</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">Gregory-Portland Early Childhood Center</td>
+  <td style="text-align: left;">2.179</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">East Cliff Elementary School</td>
+  <td style="text-align: left;">2.615</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">Stephen F. Austin Elementary School</td>
+  <td style="text-align: left;">3.595</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">Ingleside High School</td>
+  <td style="text-align: left;">7.86</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">Source: OpenStreetMap in QGIS</td>
+  <td style="text-align: left;"></td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>The subject is also located close to a number of pharmacies and a respectable distance to a major hospital. The H-E-B and Walmart Pharmacies are also within grocery stores for added convivence.</p>
+  <p><strong>Distance to Nearest Pharmacies and Hospital</strong></p>
+  <div class="data-table">
+  <table class="caption-top" style="width:99%;">
+  <colgroup>
+  <col style="width: 24%">
+  <col style="width: 54%">
+  <col style="width: 20%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th style="text-align: center;">Amenity Type</th>
+  <th style="text-align: right;">Name</th>
+  <th>Distance (miles)</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: center;">pharmacies</td>
+  <td style="text-align: right;">CVS Pharmacy</td>
+  <td>2.06</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">pharmacies</td>
+  <td style="text-align: right;">H-E-B Pharmacy</td>
+  <td>2.152</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">pharmacies</td>
+  <td style="text-align: right;">Walgreens</td>
+  <td>2.32</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">pharmacies</td>
+  <td style="text-align: right;">Walmart Pharmacy</td>
+  <td>2.479</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">pharmacies</td>
+  <td style="text-align: right;">CVS Pharmacy</td>
+  <td>2.485</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">hospital</td>
+  <td style="text-align: right;">PAM Specialty Hospital</td>
+  <td>8.811</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">pharmacies</td>
+  <td style="text-align: right;">H-E-B Pharmacy</td>
+  <td>2.152</td>
+  </tr>
+  <tr class="even">
+  <td colspan="2" style="text-align: center;">Source: OpenStreetMap in QGIS</td>
+  <td></td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <h3 id="demographic-analysis" class="anchored">Demographic analysis</h3>
+  <p>The population of the PMA is concentrated in small households, with households between one and three people making up 71 percent of the population.</p>
+  <div class="data-table">
+  <table class="caption-top" style="width:99%;">
+  <colgroup>
+  <col style="width: 32%">
+  <col style="width: 32%">
+  <col style="width: 32%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th style="text-align: center;">Household Size</th>
+  <th>Number</th>
+  <th style="text-align: right;">Estimated Percentage</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: center;">1 Person Household</td>
+  <td>5,753</td>
+  <td style="text-align: right;">23.20%</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">2 Person Household</td>
+  <td>7,811</td>
+  <td style="text-align: right;">31.50%</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">3 Person Household</td>
+  <td>4,091</td>
+  <td style="text-align: right;">16.50%</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">4 Person Household</td>
+  <td>3,571</td>
+  <td style="text-align: right;">14.40%</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">5 Person Household</td>
+  <td>1,984</td>
+  <td style="text-align: right;">8.00%</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">6 Person Household</td>
+  <td>992</td>
+  <td style="text-align: right;">4.00%</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">7 + Person Household</td>
+  <td>595</td>
+  <td style="text-align: right;">2.40%</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Total</td>
+  <td>24,796</td>
+  <td style="text-align: right;"></td>
+  </tr>
+  <tr class="odd">
+  <td colspan="3" style="text-align: center;">Source: ESRI 2020 Data, provided by the San Patricio County EDC</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>Among those households, almost are comprised of married couples – 18 percent of whom have children. There is a noticeable proportion of single head-of-households.</p>
+  <div class="data-table">
+  <table class="caption-top" style="width:99%;">
+  <colgroup>
+  <col style="width: 29%">
+  <col style="width: 40%">
+  <col style="width: 29%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th colspan="2">Household</th>
+  <th>Estimated Percentage</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td colspan="2"><strong>Married Couple Households</strong></td>
+  <td><strong>49.50%</strong></td>
+  </tr>
+  <tr class="even">
+  <td></td>
+  <td>With Own Children &lt;18</td>
+  <td>18.60%</td>
+  </tr>
+  <tr class="odd">
+  <td></td>
+  <td>Without Own Children &lt;18</td>
+  <td>31.00%</td>
+  </tr>
+  <tr class="even">
+  <td colspan="2"><strong>Cohabitating Couple Households</strong></td>
+  <td><strong>6.60%</strong></td>
+  </tr>
+  <tr class="odd">
+  <td></td>
+  <td>With Own Children &lt;18</td>
+  <td>2.90%</td>
+  </tr>
+  <tr class="even">
+  <td></td>
+  <td>Without Own Children &lt;18</td>
+  <td>3.80%</td>
+  </tr>
+  <tr class="odd">
+  <td colspan="2"><strong>No Spouse/Partner</strong></td>
+  <td><strong>43.80%</strong></td>
+  </tr>
+  <tr class="even">
+  <td></td>
+  <td>Living Alone</td>
+  <td>36.00%</td>
+  </tr>
+  <tr class="odd">
+  <td></td>
+  <td>65 Years and over</td>
+  <td>18.30%</td>
+  </tr>
+  <tr class="even">
+  <td></td>
+  <td>With Own Children &lt;18</td>
+  <td>17.60%</td>
+  </tr>
+  <tr class="odd">
+  <td></td>
+  <td>Without Own Children &lt;18</td>
+  <td>19.40%</td>
+  </tr>
+  <tr class="even">
+  <td colspan="3">Source: ESRI 2020 Data, provided by the San Patricio County EDC</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>Portland has an aging population. The distribution is already skewed older, but the percent change in age groups between 2024 and 2029 is striking, as shown in the right chart. The decline in children 0-14 is nearly identical to the projected increase of adults 65 and older.</p>
+  <div class="quarto-figure quarto-figure-center">
+  <figure>
+  <p><img src="figures/population-age-profile.png" class="img-fluid" style="width:100.0%"></p>
+  <figcaption>Population age profile and projected change, 2024–2029</figcaption>
+  </figure>
+  </div>
+  <p>Source: ESRI 2020 Data, provided by the San Patricio County EDC</p>
+  <h3 id="economic-analysis" class="anchored">Economic analysis</h3>
+  <p>Portland has a diversified and strong economic base. The majority of residents have a average income between $50,000 and $150,000, and income levels are projected to skew higher by 2029.</p>
+  <div class="quarto-figure quarto-figure-center">
+  <figure>
+  <p><img src="figures/household-income.png" class="img-fluid" style="width:100.0%"></p>
+  <figcaption>Household income distribution, 2024 and 2029</figcaption>
+  </figure>
+  </div>
+  <blockquote>
+  <p>Source: ESRI 2020 Data, provided by the San Patricio County EDC</p>
+  </blockquote>
+  <p>Among the residents of Portland, they are employed across industries.</p>
+  <div class="data-table">
+  <table class="caption-top" style="width:92%;">
+  <colgroup>
+  <col style="width: 47%">
+  <col style="width: 22%">
+  <col style="width: 22%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th style="text-align: center;"><strong>Company</strong></th>
+  <th style="text-align: left;"><strong>Industry</strong></th>
+  <th style="text-align: left;"><strong>Employees</strong></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: center;">Kiewit Offshore Services</td>
+  <td style="text-align: left;">Construction</td>
+  <td style="text-align: left;">2,500</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Bay Ltd.</td>
+  <td style="text-align: left;">Construction</td>
+  <td style="text-align: left;">1,500</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">State Service</td>
+  <td style="text-align: left;">Government</td>
+  <td style="text-align: left;">1,500</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Flint Hills Resources</td>
+  <td style="text-align: left;">Refining</td>
+  <td style="text-align: left;">1,000</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Steel Dynamics</td>
+  <td style="text-align: left;">Manufacturing</td>
+  <td style="text-align: left;">950</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Gregory Portland ISD</td>
+  <td style="text-align: left;">Education</td>
+  <td style="text-align: left;">729</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Gulf Coast Growth Ventures</td>
+  <td style="text-align: left;">Chemical</td>
+  <td style="text-align: left;">670</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">San Patricio County</td>
+  <td style="text-align: left;">Government</td>
+  <td style="text-align: left;">541</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Oxy</td>
+  <td style="text-align: left;">Energy</td>
+  <td style="text-align: left;">375</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Chemours</td>
+  <td style="text-align: left;">Manufacturing</td>
+  <td style="text-align: left;">350</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Cheniere</td>
+  <td style="text-align: left;">Energy</td>
+  <td style="text-align: left;">350</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Ingleside ISD</td>
+  <td style="text-align: left;">Education</td>
+  <td style="text-align: left;">339</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Aransas Pass ISD</td>
+  <td style="text-align: left;">Education</td>
+  <td style="text-align: left;">265</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Walmart</td>
+  <td style="text-align: left;">Retail</td>
+  <td style="text-align: left;">250</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Source: San Patricio County EDC</td>
+  <td style="text-align: left;">&nbsp;</td>
+  <td style="text-align: left;">&nbsp;</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>Portland has a strong mix of industries among its largest employers, specifically in construction, manufacturing, and energy. This mix should make the economy resilient to business cycle shocks.</p>
+  <h4 id="warn-notices" class="anchored">WARN notices</h4>
+  <p>Under federal law, companies that employ at least 100 workers are required to provide notice if a planned lay-off will affect 50 or more workers, the lay-off makes up at least 33 percent of their workforce, or 500 or more workers are laid off at one time. There have been no WARN Notices filed with the Texas Workforce Commission for San Patricio County between January 1, 2012 and the date of this report.</p>
+  <p>This provides evidence of the strength of local industry and companies within the Primary Market Area.</p>
+  <h4 id="economic-news" class="anchored">Economic news</h4>
+  <blockquote>
+  <p>The PMA is experiencing economic expansion and investment. A few notable examples include:</p>
+  </blockquote>
+  <ul>
+  <li><p>In August 2026, development firm DRL Refineries secured financing&nbsp;to construct a massive&nbsp;$1.2 billion oil refinery&nbsp;on 150 acres of agricultural land just south of Taft, roughly eight miles from Portland. The highly anticipated industrial project is expected to create&nbsp;200 permanent jobs&nbsp;once operational.</p></li>
+  <li><p>In late 2025, regional healthcare provider&nbsp;Driscoll Children's Hospital&nbsp;acquired approximately 140 acres of land in Portland to construct a large-scale, multi-use medical campus. The master-planned site will accommodate freestanding emergency rooms, outpatient surgical facilities, senior living centers, and commercial retail storefronts. The total investment amount has not been disclosed.</p></li>
+  <li><p>In November 2025, commercial real estate filings revealed&nbsp;that national retailer&nbsp;TJ Maxx&nbsp;signed onto a new construction project located along US Highway 181 in Portland. The commercial infrastructure buildout is valued at an estimated&nbsp;$140,000&nbsp;in base construction costs, though final workforce hiring targets have not yet been released.</p></li>
+  <li><p>In February 2024, construction crews broke ground&nbsp;on the&nbsp;5th &amp; Elm Leisure &amp; Entertainment District in Portland. The new 135,000-square-foot indoor and outdoor venue will feature local dining options, a flexible indoor hall, an artificial turf lawn, and an open-air concert stage capable of hosting community festivals. The total investment figures and exact job creation projections are not available.</p></li>
+  </ul>
+  <p>These investments, paired with the strong pipeline of single-family homes in development indicate that investors believe Portland will continue to grow and attract middle- to high-income residents.</p>
+  <h2 id="single-family-supply-overview" class="anchored">Single-family supply overview</h2>
+  <h3 id="current-supply" class="anchored">Current supply</h3>
+  <p>Portland currently has a diversified housing stock; although the majority – 71 percent – is single family homes.</p>
+  <blockquote>
+  <p>Housing Types in Portland, Texas</p>
+  </blockquote>
+  <div class="data-table">
+  <table class="caption-top" style="width:98%;">
+  <colgroup>
+  <col style="width: 38%">
+  <col style="width: 36%">
+  <col style="width: 21%">
+  <col style="width: 1%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th style="text-align: center;">Housing Type</th>
+  <th style="text-align: right;">Estimated Percentage</th>
+  <th>Approximate Units</th>
+  <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: center;">Single-Family (Detached)</td>
+  <td style="text-align: right;">71.2%</td>
+  <td colspan="2">6,082</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: center;">Multi-Family &amp; Attached Structures</td>
+  <td style="text-align: right;">28.8%</td>
+  <td colspan="2">2,460</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: center;">Total</td>
+  <td style="text-align: right;">100%</td>
+  <td colspan="2">8,542</td>
+  </tr>
+  <tr class="even">
+  <td colspan="2" style="text-align: center;">Source: US Census 5-year ACS Estimates (2019-2024), Portland, TX</td>
+  <td></td>
+  <td></td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>A majority of residents in Portland and San Patricio County own their homes. This is roughly in line with national numbers.</p>
+  <div class="data-table">
+  <table class="caption-top" style="width:97%;">
+  <colgroup>
+  <col style="width: 31%">
+  <col style="width: 31%">
+  <col style="width: 10%">
+  <col style="width: 11%">
+  <col style="width: 11%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th>Metric</th>
+  <th colspan="2">Portland, TX</th>
+  <th colspan="2">San Patricio County</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td>Total Housing Units</td>
+  <td colspan="2">8,542</td>
+  <td colspan="2">31,759</td>
+  </tr>
+  <tr class="even">
+  <td>Homeownership Rate</td>
+  <td colspan="2">63.10%</td>
+  <td colspan="2">66.90%</td>
+  </tr>
+  <tr class="odd">
+  <td colspan="2">Source: US Census 5-year ACS Estimates (2019-2024), Portland, TX</td>
+  <td colspan="2"></td>
+  <td></td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>While home prices were surveyed as moderate in 2024, the share of home prices in the 300–400-thousand-dollar range is expected to reach 20 percent by 2029. The 500-749-thousand-dollar homes are also expected to make up ten percent of the housing stock in 2029. This may be due to appreciation and new housing stock entering the market at higher price points.</p>
+  <div class="quarto-figure quarto-figure-center">
+  <figure>
+  <p><img src="figures/home-values.png" class="img-fluid" style="width:100.0%"></p>
+  <figcaption>Value of owner-occupied homes, 2024 and 2029</figcaption>
+  </figure>
+  </div>
+  <blockquote>
+  <p>Source: ESRI 2020 Data, provided by the San Patricio County EDC</p>
+  </blockquote>
+  <h3 id="future-supply-population-growth" class="anchored">Future supply &amp; Population Growth</h3>
+  <p>Beyond the current housing stock, there are roughly 2,100 single family housing units in the development pipeline.</p>
+  <p>There is no reliable, available data on the exact timeline for these developments. However, it is clear that there is a strong belief in the near- and long-term trajectory of Portland.</p>
+  <p>The City of Portland estimates that it could add roughly 10,000 residents by 2030 based on its housing development pipeline. This estimate illustrates the scale of growth that planned development could accommodate. Gregory-Portland ISD projects roughly 1,000 additional students by 2030, pointing to growth in the district’s school-age population and supporting consideration of family-oriented housing near schools. I use the county population scenario to estimate potential household growth in Portland and evaluate how much of that growth might translate into demand for new single-family homes.</p>
+  <p>San Patricio County, the primary market area, had an estimated population of 68,755 in 2020. Assuming 2% annual growth through 2030, the county would reach approximately 83,800 residents.</p>
+  <p>Under the county growth scenario, Portland could add roughly 7,500 residents between 2020 and 2030 if it captures half of San Patricio County’s population growth. The pace of new-home sales will depend on how much of that growth remains, how many households choose new single-family homes, and when competing units reach the market. That uncertainty supports starting with a limited first phase and using actual closings to guide later releases.</p>
+  <h2 id="development-strategy" class="anchored">Development strategy</h2>
+  <p>I propose developing approximately 10 acres of the 117-acre site in Phase I, delivering 50 finished lots over three years. Portland has roughly 2,100 single-family units in the pipeline, and competing projects are at different stages of development. A limited first phase allows the project to enter the market while testing buyer demand before committing capital to the rest of the site.</p>
+  <p>Phase I would include 35 lots with 45 feet of frontage and 15 lots with 65 feet of frontage. The smaller lots would give buyers an option for a more compact home, including older households looking to downsize. The wider lots would accommodate larger floor plans and custom or semi-custom homes. Proximity to schools supports marketing to families, while a small set of shared amenities could help distinguish the community from nearby subdivisions.</p>
+  <div class="data-table">
+  <table class="caption-top">
+  <thead>
+  <tr class="header">
+  <th style="text-align: left;">Lot Frontage</th>
+  <th style="text-align: right;">Proposed Price per Lot</th>
+  <th style="text-align: right;">Number of Lots</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td style="text-align: left;">45 ft</td>
+  <td style="text-align: right;">$30,000–$35,000</td>
+  <td style="text-align: right;">35</td>
+  </tr>
+  <tr class="even">
+  <td style="text-align: left;">65 ft</td>
+  <td style="text-align: right;">$42,000</td>
+  <td style="text-align: right;">15</td>
+  </tr>
+  <tr class="odd">
+  <td style="text-align: left;">Total</td>
+  <td style="text-align: right;"></td>
+  <td style="text-align: right;">50</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <p>Later phases would depend on observed home closings, remaining inventory, and the pace of competing deliveries. The underwriting assumes 25 home sales per year as a scenario to test against actual closings.</p>
+  <h3 id="conclusion" class="anchored">Conclusion</h3>
+  <p>The development strategy outlined above provides a phased approach to entering the Portland market, allowing for flexibility based on actual sales performance and market conditions. By starting with a limited number of lots, the project can gauge buyer demand and adjust subsequent phases accordingly. This approach mitigates risk while positioning the community to capitalize on projected population growth and housing demand in the area.</p>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>Matthew Ong · Real Estate &amp; Economic Analysis</span>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/matthewong01" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span>·</span>
+      <a href="https://github.com/matthewong01" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+  <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const icon = "";
+      const anchorJS = new window.AnchorJS();
+      anchorJS.options = {
+        placement: 'right',
+        icon: icon
+      };
+      anchorJS.add('.anchored');
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+        const outerScaffold = trigger.parentElement.cloneNode(true);
+        const codeEl = outerScaffold.querySelector('code');
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+        window.quartoDecorateExternalLinks = function (root) {
+       var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+            if (!link.classList.contains('no-external-icon')) {
+            }
+          }
+        }
+        };
+        window.quartoDecorateExternalLinks(window.document);
+      // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+      // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+      const hideOnEscAndFocusOut = {
+        name: 'hideOnEscAndFocusOut',
+        defaultValue: true,
+        fn(instance) {
+          const dismiss = () => {
+            // A show scheduled by the trigger delay would otherwise reopen it
+            instance.clearDelayTimeouts();
+            instance.hide();
+          };
+          const onKeyDown = (event) => {
+            if (event.key !== 'Escape') {
+              return;
+            }
+            // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+            // except an open reveal.js slide menu, which Esc should close too.
+            // The menu handles keys only when its keyboard option is on.
+            const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+              window.Reveal.getConfig().menu?.keyboard !== false;
+            if (!menuHandlesEsc) {
+              event.stopPropagation();
+            }
+            if (instance.popper.contains(window.document.activeElement)) {
+              // Disabled while refocusing so the focus trigger does not reopen it
+              instance.disable();
+              instance.reference.focus();
+              instance.enable();
+            }
+            dismiss();
+          };
+          const onFocusOut = (event) => {
+            const target = event.relatedTarget;
+            if (target && !instance.reference.contains(target) &&
+                !instance.popper.contains(target)) {
+              dismiss();
+            }
+          };
+          // On the trigger too: a click trigger (code-annotations: select) has no
+          // blur handling. Attached for the instance's lifetime so leaving the
+          // trigger also cancels a show still pending on the trigger delay.
+          instance.reference.addEventListener('focusout', onFocusOut);
+          return {
+            onShow() {
+              window.document.addEventListener('keydown', onKeyDown, true);
+              instance.popper.addEventListener('focusout', onFocusOut);
+            },
+            onHide() {
+              window.document.removeEventListener('keydown', onKeyDown, true);
+              instance.popper.removeEventListener('focusout', onFocusOut);
+            },
+            onDestroy() {
+              instance.reference.removeEventListener('focusout', onFocusOut);
+            },
+          };
+        },
+      };
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+          plugins: [hideOnEscAndFocusOut],
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const xrefs = window.document.querySelectorAll('a.quarto-xref');
+      const processXRef = (id, note) => {
+        // Strip column container classes
+        const stripColumnClz = (el) => {
+          el.classList.remove("page-full", "page-columns");
+          if (el.children) {
+            for (const child of el.children) {
+              stripColumnClz(child);
+            }
+          }
+        }
+        stripColumnClz(note)
+        if (id === null || id.startsWith('sec-')) {
+          // Special case sections, only their first couple elements
+          const container = document.createElement("div");
+          if (note.children && note.children.length > 2) {
+            container.appendChild(note.children[0].cloneNode(true));
+            for (let i = 1; i < note.children.length; i++) {
+              const child = note.children[i];
+              if (child.tagName === "P" && child.innerText === "") {
+                continue;
+              } else {
+                container.appendChild(child.cloneNode(true));
+                break;
+              }
+            }
+            if (window.Quarto?.typesetMath) {
+              window.Quarto.typesetMath(container);
+            }
+            return container.innerHTML
+          } else {
+            if (window.Quarto?.typesetMath) {
+              window.Quarto.typesetMath(note);
+            }
+            return note.innerHTML;
+          }
+        } else {
+          // Remove any anchor links if they are present
+          const anchorLink = note.querySelector('a.anchorjs-link');
+          if (anchorLink) {
+            anchorLink.remove();
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          if (note.classList.contains("callout")) {
+            return note.outerHTML;
+          } else {
+            return note.innerHTML;
+          }
+        }
+      }
+      for (var i=0; i<xrefs.length; i++) {
+        const xref = xrefs[i];
+        tippyHover(xref, undefined, function(instance) {
+          instance.disable();
+          let url = xref.getAttribute('href');
+          let hash = undefined; 
+          if (url.startsWith('#')) {
+            hash = url;
+          } else {
+            try { hash = new URL(url).hash; } catch {}
+          }
+          if (hash) {
+            const id = hash.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note !== null) {
+              try {
+                const html = processXRef(id, note.cloneNode(true));
+                instance.setContent(html);
+              } finally {
+                instance.enable();
+                instance.show();
+              }
+            } else {
+              // See if we can fetch this
+              fetch(url.split('#')[0])
+              .then(res => res.text())
+              .then(html => {
+                const parser = new DOMParser();
+                const htmlDoc = parser.parseFromString(html, "text/html");
+                const note = htmlDoc.getElementById(id);
+                if (note !== null) {
+                  const html = processXRef(id, note);
+                  instance.setContent(html);
+                } 
+              }).finally(() => {
+                instance.enable();
+                instance.show();
+              });
+            }
+          } else {
+            // See if we can fetch a full url (with no hash to target)
+            // This is a special case and we should probably do some content thinning / targeting
+            fetch(url)
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.querySelector('main.content');
+              if (note !== null) {
+                // This should only happen for chapter cross references
+                // (since there is no id in the URL)
+                // remove the first header
+                if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                  note.children[0].remove();
+                }
+                const html = processXRef(null, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        }, function(instance) {
+        });
+      }
+          let selectedAnnoteEl;
+          const selectorForAnnotation = ( cell, annotation) => {
+            let cellAttr = 'data-code-cell="' + cell + '"';
+            let lineAttr = 'data-code-annotation="' +  annotation + '"';
+            const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+            return selector;
+          }
+          const selectCodeLines = (annoteEl) => {
+            const doc = window.document;
+            const targetCell = annoteEl.getAttribute("data-target-cell");
+            const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+            const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+            const lineIds = lines.map((line) => {
+              return targetCell + "-" + line;
+            })
+            // Each band is positioned against its own containing block, which is
+            // not the offsetParent of the lines, so place it from client rects.
+            const placeBand = (band, firstEl, lastEl, codeBlock) => {
+              const container = band.offsetParent;
+              if (container === null) {
+                return;
+              }
+              const containerRect = container.getBoundingClientRect();
+              // Reveal.js scales slides with a transform, so convert client
+              // pixels back to the CSS pixels of the container.
+              const scale = containerRect.height / container.offsetHeight || 1;
+              const firstRect = firstEl.getBoundingClientRect();
+              const lastRect = lastEl.getBoundingClientRect();
+              const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+              const height = (lastRect.bottom - firstRect.top) / scale;
+              band.style.top = top - 2 + "px";
+              band.style.height = height + 4 + "px";
+              if (codeBlock) {
+                // Without the copy button wrapper, the containing block is wider
+                // than the code block, so span the code block explicitly.
+                const blockRect = codeBlock.getBoundingClientRect();
+                band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+                band.style.width = blockRect.width / scale + "px";
+              }
+            };
+            if (lineIds.length > 0) {
+              const el = window.document.getElementById(lineIds[0]);
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const parent = el.parentElement.parentElement;
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              placeBand(gutterDiv, el, lastEl);
+              selectedAnnoteEl = annoteEl;
+            }
+          };
+          const unselectCodeLines = () => {
+            const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+            elementsIds.forEach((elId) => {
+              const div = window.document.getElementById(elId);
+              if (div) {
+                div.remove();
+              }
+            });
+            selectedAnnoteEl = undefined;
+          };
+            // Handle positioning of the toggle
+        window.addEventListener(
+          "resize",
+          throttle(() => {
+            elRect = undefined;
+            if (selectedAnnoteEl) {
+              selectCodeLines(selectedAnnoteEl);
+            }
+          }, 10)
+        );
+        function throttle(fn, ms) {
+        let throttle = false;
+        let timer;
+          return (...args) => {
+            if(!throttle) { // first call gets through
+                fn.apply(this, args);
+                throttle = true;
+            } else { // all the others get throttled
+                if(timer) clearTimeout(timer); // cancel #2
+                timer = setTimeout(() => {
+                  fn.apply(this, args);
+                  timer = throttle = false;
+                }, ms);
+            }
+          };
+        }
+          // Attach click handler to the DT
+          const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+          for (const annoteDlNode of annoteDls) {
+            annoteDlNode.addEventListener('click', (event) => {
+              const clickedEl = event.target;
+              if (clickedEl !== selectedAnnoteEl) {
+                unselectCodeLines();
+                const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+                if (activeEl) {
+                  activeEl.classList.remove('code-annotation-active');
+                }
+                selectCodeLines(clickedEl);
+                clickedEl.classList.add('code-annotation-active');
+              } else {
+                // Unselect the line
+                unselectCodeLines();
+                clickedEl.classList.remove('code-annotation-active');
+              }
+            });
+          }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+
+
+</body></html>
