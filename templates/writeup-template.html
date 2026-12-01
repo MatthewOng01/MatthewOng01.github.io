@@ -36,7 +36,10 @@ $if(category)$
 $endif$
     <h1>$title$$if(subtitle)$<br><span class="subtitle">$subtitle$</span>$endif$</h1>
     <p class="meta">
-      <span>Matthew Ong</span>$if(date)$ &middot; <span>$date$</span>$endif$ $if(data-source)$ &middot; <span>$data-source$</span>$endif$
+      <span>Matthew Ong</span>$if(date)$ <span> &middot; $date$</span>$endif$ 
+    </p>
+    <p class="meta">
+      $if(data-source)$<span>$data-source$</span>$endif$
     </p>
 $if(tools)$
     <div class="tool-badges">
