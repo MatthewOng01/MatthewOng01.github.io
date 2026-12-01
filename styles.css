@@ -34,6 +34,10 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+strong {
+  font-weight: 600;
+}
+
 
 
 /* ── Layout ── */
@@ -206,7 +210,8 @@ li:last-child { margin-bottom: 0; }
   background: var(--accent-lt);
   border: 1px solid var(--border-badge);
   border-radius: 6px;
-  padding: 1.2rem 1.6rem;
+  position: relative;
+  padding: 1.2rem 3rem;
   margin: 1.5rem 0;
   font-family: var(--serif);
   font-size: 1.1rem;
@@ -214,7 +219,17 @@ li:last-child { margin-bottom: 0; }
   overflow-x: auto;
   text-align: center;
 }
+
+.formula-label {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .formula sub { font-size: 0.72em; }
+
+
 
 /* ── Two-Column Grid ── */
 .gap-grid {
@@ -314,7 +329,7 @@ tr:last-child td { border-bottom: none; }
 
 .figure-title {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -401,7 +416,7 @@ tr:last-child td { border-bottom: none; }
 /* ── Stats Grid ── */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 0.7rem;
   margin: 1.4rem 0;
 }
@@ -413,6 +428,15 @@ tr:last-child td { border-bottom: none; }
   text-align: center;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+.stat-card + .stat-card {
+  margin-top: 1.25rem;
+}
+
+.stats-grid > .stat-card {
+  margin-top: 0;
+}
+
 .stat-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,58,92,0.08); }
 .stat-value {
   font-family: var(--serif);
