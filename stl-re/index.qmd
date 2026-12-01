@@ -1,0 +1,335 @@
+---
+title: "The Effect of the Rams’ Departure on St. Louis Real Estate Values"
+author: "Matthew Ong"
+category: "Spatial Economics & Econometrics"
+date: "2026-11-30"
+date-format: "MMMM YYYY"
+data-source: "City of St. Louis Tax Parcels"
+tools:
+  - Python
+  - R
+  - QGIS
+  - Urban Economics
+  - Spatial Econometrics
+  - Real Estate Economics
+
+format:
+  html:
+    theme: none
+    template: writeup-template.html
+---
+
+::: {.repo-strip .repo-strip--stacked}
+[Read the full paper](Ong.Rams_real_estate2026.pdf){.repo-label}
+[Explore the interactive map](map/){.repo-label}
+[View the code on GitHub](https://github.com/MatthewOng01/stl-re){.repo-label}
+:::
+
+## Overview
+
+When the Rams left St. Louis in 2016, did property values near their stadium, the Dome at America’s Center, change differently from those farther away? Using data from 2010 to 2019, I compared how parcel assessments and sale prices changed after the Rams’ departure across distances from the Dome.
+
+## Findings
+
+:::: {.findings}
+::: {.finding}
+(1) Parcels within 2.5 miles of the stadium saw an assessment increase of 8.78% (p=0.0232) and parcels between 2.5 and 5 miles saw an assessment decrease of 5.91% (p=0.2197), relative to parcels further than 5 miles from the stadium (under Conley Standard Error).
+:::
+
+::: {.finding}
+(2) Parcels within 2.5 miles of the stadium saw a sales price decrease of 25.58% (p<0.001) and parcels between 2.5 and 5 miles saw a price increase of 11.04% (p<0.001), relative to parcels further than 5 miles from the stadium (under Conley Standard Error).
+:::
+
+::: {.finding}
+(3) Statistical significance is highly influenced by the Conley Standard Error bandwidth selection. I report results at two data-informed cutoffs.
+:::
+
+::: {.finding}
+(4) Pre-treatment trends are not consistent across St. Louis, limiting the causal interpretation of the findings.
+:::
+::::
+
+## Data
+
+The assessment panel follows 124,988 parcels per year whose boundaries stayed stable from 2010 through 2019. The sales analysis uses arms-length transactions. The [City of St. Louis parcel data](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=82) provided the underlying property records.
+
+Parcels are distributed across the city, with varying densities and proximity to the Dome at America’s Center. The majority of parcels are located between 2.5 and 6 miles from the stadium. 
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 1. Parcels by Distance to Stadium
+:::
+
+![](figures/Exploration/parcel_distance.png){.figure-real}
+
+:::
+
+
+In this analysis, I examine how property values changed in relation to distance from the Dome before and after the Rams’ departure. To illustrate this question, I present the average assessed values by distance from the Dome – with the pre-departure values in orange and the post-departure values in blue. Figure 2 shows Assessed Value and Figure 3 shows Sales Price. The regressions test whether pre-to-post changes varied with distance from the Dome.
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 2. Assessed Values by Distance to Stadium
+:::
+
+![](figures/Exploration/assessment_2010_2019_distance_pre_post_equal_year_weight.png){.figure-real}
+
+::: {.figure-caption}
+Average assessed values by distance from the Dome, before and after the Rams’ departure. The descriptive profiles weight each year equally.
+:::
+:::
+
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 3. Sales Prices by Distance to Stadium
+:::
+
+![](figures/Exploration/sales_2010_2019_distance_pre_post_equal_year_weight.png){.figure-real}
+
+::: {.figure-caption}
+Average sales prices by distance from the Dome, before and after the Rams’ departure. The descriptive profiles weight each year equally.
+:::
+:::
+
+
+## Method
+I estimate two `difference-in-differences` specifications, one using distance bands and one using continuous distance.
+
+
+:::: {.stat-card}
+**Distance-Band Model**
+
+Compares the change after the Rams’ departure for parcels within 2.5 miles of the Dome and parcels more than 2.5 through 5 miles away. Parcels more than 5 miles away are the comparison group.
+
+::: {.formula}
+
+[\[1\]]{.formula-label} $\log(Y_{it}) = \alpha_i + \lambda_t + \beta_1(\text{Near}_i \cdot \text{Post}_t) + \beta_2(\text{Mid}_i \cdot \text{Post}_t) + \epsilon_{it}$
+
+:::
+
+$\beta_1$ and $\beta_2$ measure how much the pre-to-post change in log property values differed for the nearer and middle bands, respectively, relative to parcels more than 5 miles away.
+::::
+
+:::: {.stat-card}
+**Continuous-Distance Model**
+
+Fits a single linear relationship between distance from the Dome and the pre-to-post change in log property values.
+
+::: {.formula}
+
+[\[2\]]{.formula-label} $\log(Y_{it}) = \alpha_i + \lambda_t + \beta(\text{Distance}_i \cdot \text{Post}_t) + \epsilon_{it}$
+
+:::
+
+$\beta$ measures how much the estimated pre-to-post change in log property values differs with each additional mile from the Dome.
+::::
+
+Both models include parcel fixed effects ($\alpha_i$) and year fixed effects ($\lambda_t$) to control for time-invariant differences across properties and changes common across parcels in a given year. The post-departure period begins in 2016.
+
+I estimate each model separately for log assessed value and log sale price. I convert the estimated coefficients to percentage differences using $100\times(e^{\beta}-1)$. 
+
+## Baseline Findings
+
+The first regression results are for the Distance-Band Difference-in-Differences specification.
+
+::: {.figure}
+
+::: {.figure-title}
+Table 1. Distance-Band Difference-in-Differences Regression Results
+:::
+
+![](figures/models/distance-band_results_table.png){.figure-real}
+
+:::
+
+
+
+The results for the assessment model show that relative to parcels more than 5 miles from the stadium, parcels within 2.5 miles had an estimated pre-to-post change in log assessed value that was 0.0842 log points higher. Applying the transformation $100×(e^{\beta}-1)$, this corresponds to an 8.78% relative increase in assessed value after the Rams’ departure. 
+
+This result suggests that the stadium was a disamenity for nearby parcels because the departure corresponds to an increase in property values.
+
+For parcels more than 2.5 miles and up to 5 miles from the stadium, the estimated pre-to-post change was 0.0609 log points lower than in the reference group, corresponding to a 5.91% relative decrease in assessed value. Both estimates were statistically significant at the 1% level.
+
+For the sales model, after the Rams’ departure, estimated sale prices for parcels within 2.5 miles of the stadium fell 25.58% relative to parcels more than 5 miles away. And, after the Rams’ departure, estimated sale prices for parcels in the 2.5–5-mile band rose 11.04% relative to parcels more than 5 miles from the stadium. The relative decline in sale prices within 2.5 miles of the stadium after the Rams’ departure is consistent with the possibility that the team’s presence had been positively capitalized into nearby property prices.
+
+The second regression table is for the Continuous-Distance Model.
+
+::: {.figure}
+
+::: {.figure-title}
+Table 2. Continuous-Distance Model Regression Results
+:::
+
+![](figures/models/continuous_results_table.png){.figure-real}
+
+:::
+
+
+
+Under the continuous-distance specification, the estimated coefficient on the interaction between distance from the stadium and the post-departure indicator is 0.0059. This means that the estimated pre-to-post change in log assessed value is 0.0059 log points higher for a parcel one mile farther from the stadium. 
+
+In percentage terms, the fitted post-to-pre assessed-value ratio is approximately 0.59% higher per additional mile (using the same transformation: $100\times(e^{0.0059}-1)$). The coefficient is statistically significant at the 1% level using parcel-clustered standard errors.
+
+For example, suppose the model predicts a 10% increase in assessed value for a parcel 2 miles from the stadium. For a parcel 3 miles away, the model implies an increase of approximately 10.65%, calculated as:
+
+::: {.formula}
+$$1.10 \times e^{0.0059} \approx 0.1065 \approx 10.65\%$$
+:::
+
+Similarly, for the sales model, the stimated pre-to-post change in log sale price was 0.0246 log points higher for a parcel one mile farther from the stadium. In percentage terms, the fitted ratio of post- to pre-departure sale prices was approximately 2.49% higher per
+additional mile, calculated as $100×(e^{0.0246}−1)$. The coefficient is statistically significant at the 1% level using parcel-clustered standard errors.
+
+## Spatial robustness
+
+An important assumption for statistics is that observations (parcels) are independent of each other. In reality, especially in urban economics, this does not hold. The result is that the uncertainty of the estimates (the standard errors) can be understated. 
+
+The solution is to allow dependence across parcels that are near each other and recalculate standard errors and the p-values accordingly. This is done using Conley standard errors (1999).
+
+Economics literature offers little guidance on selecting the appropriate bandwidth that we allow dependence to occur within. For this paper, I used a method by Alexander Lehner (2026) that calculates the covariance between parcels at increasing distances (a *covariogram*). Once the covariance reaches a sustained zero, the corresponding distance is used as the bandwidth. For this paper, I found that to be 3.76 miles.
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 4. Covariogram-Informed Bandwidth Selection Process
+:::
+
+![](figures/spatial/Average%20Annual%20Covariogram.png){.figure-real}
+
+:::
+
+Lehner's other method is to plot the standard errors at increasing distances, which forms an inverted U-shape. The maximum of this graph is the *inverted-U bandwidth* – which was found to be 2 miles. 
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 5. Inverted-U Bandwidth Selection Process.
+:::
+
+![](figures/spatial/inverse%20U.png){.figure-real}
+
+:::
+
+With these bandwidths, I recalculate the standard errors and p-values for the main regression results. I show several different bandwidths to demonstrate the robustness of the findings. 
+
+::: {.figure}
+
+::: {.figure-title}
+Table 3. Conley Standard Errors for the Distance-Band Assessment Model
+:::
+
+![](figures/spatial/m2_conley_comparison.png){.figure-real}
+
+:::
+
+For assessed values, the estimate within 2.5 miles of the stadium is significant at the 5% level with Conley cutoffs of 3, 3.76, and 4 miles, but falls short at 0.5, 1, and 2 miles. 
+
+The estimate for the 2.5–5-mile band is insignificant at the 5% level across all tested cutoffs.
+
+::: {.figure}
+
+::: {.figure-title}
+Table 4. Conley Standard Errors for the Distance-Band Sales Model
+:::
+
+![](figures/spatial/m4_conley_comparison.png){.figure-real}
+
+:::
+
+The estimate within 2.5 miles of the stadium is significant at the 1% level with Conley cutoffs of 2, 3, and 3.76 miles. 
+
+The estimate for the 2.5–5-mile band first reaches the 1% threshold at the 3.76-mile cutoff.
+
+::: {.figure}
+
+::: {.figure-title}
+Table 5. Conley Standard Errors for the Continuous-Distance Assessment Model
+:::
+
+![](figures/spatial/m1_conley_comparison.png){.figure-real}
+
+:::
+
+Under the continuous-distance model, the estimate is only significant under standard parcel clustering. Using Conley standard errors causes the standard errors to increase, making the estimate no longer significant.
+
+
+::: {.figure}
+
+::: {.figure-title}
+Table 6. Conley Standard Errors for the Continuous-Distance Sales Model
+:::
+
+![](figures/spatial/m3_conley_comparison.png){.figure-real}
+
+:::
+
+The same is true for the continuous-distance sales model: the estimate is only significant under standard parcel clustering, and using Conley standard errors increases the standard errors, making the estimate no longer significant.
+
+## Parallel Trends
+
+The parallel trends assumption is crucial for interpreting the results of the difference-in-differences models. It assumes that, in the absence of the Rams’ departure, the changes in assessed values and sale prices would have followed similar trends across different distance bands. This assumption can be tested by examining pre-departure trends. 
+
+Figures 6 and 7 show year-specific estimates from the citywide continuous-distance models for assessed values and sale prices, respectively. Each point shows how much the estimated relationship between the log outcome and distance from the Dome differed from its 2015 value, in log points per mile. If the distance gradient was stable before the Rams’ departure, the pre-2015 estimates should be close to zero.
+
+The gray shaded regions show pointwise 95% confidence intervals based on Conley standard errors with a 3.76-mile cutoff.
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 6. Pre-Departure Trends in Assessed Values by Distance to Stadium
+:::
+
+![](figures/parallel_trends/assessment_citywide_2010_2019_event_study.png){.figure-real}
+
+:::
+
+::: {.figure}
+
+::: {.figure-title}
+Figure 7. Pre-Departure Trends in Sale Prices by Distance to Stadium
+:::
+
+![](figures/parallel_trends/sales_citywide_2010_2019_event_study.png){.figure-real}
+
+:::
+
+The formal test of violations of the parallel trends assumption is to run a Wald F-Test on the pre-departure coefficients in the difference-in-differences model. A significant F-statistic would indicate that the pre-departure trends are not parallel, potentially undermining the validity of the difference-in-differences estimates.
+
+For this Wald Test, the null and alternative hypotheses are:
+
+::: {.formula}
+
+$$
+H_0:\quad \beta_{2010} = \beta_{2011} = \beta_{2012}
+= \beta_{2013} = \beta_{2014} = 0
+$$
+
+$$
+H_1:\quad \beta_t \ne 0
+\quad \text{for at least one } t \in \{2010,\ldots,2014\}.
+$$
+:::
+
+For the citywide continuous-distance assessment model, the joint Wald test rejects the null that the distance gradient was the same in each year from 2010 to 2014 as it was in 2015 (\(F = 22.074\), \(p < 0.0001\), Table 7). This evidence of pre-departure differences in the distance gradient limits the causal interpretation of the difference-in-differences estimates.
+
+::: {.figure}
+
+::: {.figure-title}
+Table 7. Wald F-Test Results
+:::
+
+![](figures/parallel_trends/pre_trends_wald_test.png){.figure-real}
+
+:::
+
+## Conclusion
+After the Rams left St. Louis, assessed values and sale prices moved in opposite directions near the Dome. Within 2.5 miles, assessed values rose 8.8% and sale prices fell 25.6% relative to parcels more than 5 miles away in the baseline models. The nearby sales decline remained statistically significant across several Conley bandwidths, while the assessment increase was more sensitive to the cutoff. The citywide continuous-distance assessment model also showed that the relationship between assessed values and distance from the Dome was already changing before 2016. Taken together, the estimates show that the post-departure pattern varied by distance and by how property value was measured, while leaving the Rams’ causal role unresolved.
+
+::: {.repo-strip .repo-strip--stacked}
+[Read the full paper](Ong.Rams_real_estate2026.pdf){.repo-label}
+[Explore the interactive map](map/){.repo-label}
+[View the code on GitHub](https://github.com/MatthewOng01/stl-re){.repo-label}
+:::
