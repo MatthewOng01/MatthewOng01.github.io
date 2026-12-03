@@ -4,7 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comanche County Infrastructure · Matthew Ong</title>
+<!-- Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Leaflet
+Upstream-Contact: https://github.com/Leaflet/Leaflet/issues
+Source: https://github.com/Leaflet/Leaflet/
+ git://github.com/Leaflet/Leaflet
+ .
+ Repackaged, excluding potentially source-less minified file,
+ convenience code copy, and image with embedded non-free ICC profile
+Files-Excluded:
+ dist/leaflet.js
+ dist/leaflet-src.*
+ docs/docs/highlight
+ docs/docs/images/2016-04-18-madrid-leaflet-864px.jpg
+ docs/examples/choropleth/thumbnail.png
+ docs/examples/quick-start/thumbnail.png
 
+Files: *
+Copyright:
+  2010-2011  CloudMade
+  2010-2019  Vladimir Agafonkin
+License: BSD-2-clause
+Reference: package.json
+Comment:
+ LICENSE file was updated on 2012-01-11 to clarify coverage of main
+ copyright holders, even if still written as a combo at other places.
+
+Files: debian/*
+Copyright:
+  2011                           Andrew Harvey <andrew.harvey4@gmail.com>
+  2010-2014,2016-2017,2019-2021  Jonas Smedegaard <dr@jones.dk>
+License-Grant:
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation; either version 3, or (at your option) any
+ later version.
+License: GPL-3+
+Reference: debian/copyright
+
+License: BSD-2-clause
+ All rights reserved.
+ .
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+ .
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the
+     distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause~Christian
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+ * Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+ * Neither the name of Christian Johansen nor the names of his
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: GPL-3+
+Reference: /usr/share/common-licenses/GPL-3
+ -->
 <link rel="stylesheet" href="./leaflet.css">
 <style>
 
@@ -307,7 +400,7 @@
     padding: 8px 12px; background: #fff; color: #1a1a2e; border: 1px solid #ddd;
     border-radius: 6px; font-size: 13px; }
 #sidebar[aria-hidden="true"] { visibility: hidden; }
-.popup-description { margin: 6px 0 !important; }
+#layer-options .swatch-circle { background-color: var(--marker-color); border-color: var(--marker-color); }
 .popup-asset + .popup-asset { border-top: 1px solid #ddd; margin-top: 12px; padding-top: 10px; }
 .asset-marker { background: var(--marker-color); border: 2px solid white; border-radius: 50%; box-shadow: 0 1px 4px #0006; }
 #footer { gap: 5px; }
@@ -330,7 +423,38 @@
 <aside id="sidebar" aria-label="Map layers">
     <section class="sidebar-section">
         <h3>Infrastructure Layers</h3>
-        <div id="layer-options"></div>
+        <div id="layer-options">
+            <label class="checkbox-option" data-category="Healthcare" style="--marker-color:#ab3152">
+                <input type="checkbox" checked disabled>
+                <span class="swatch-circle" aria-hidden="true"></span>
+                <span>Healthcare facilities</span>
+            </label>
+            <label class="checkbox-option" data-category="School" style="--marker-color:#216196">
+                <input type="checkbox" checked disabled>
+                <span class="swatch-circle" aria-hidden="true"></span>
+                <span>Schools</span>
+            </label>
+            <label class="checkbox-option" data-category="Police" style="--marker-color:#6c45a1">
+                <input type="checkbox" checked disabled>
+                <span class="swatch-circle" aria-hidden="true"></span>
+                <span>Police stations</span>
+            </label>
+            <label class="checkbox-option" data-category="Fire" style="--marker-color:#c45120">
+                <input type="checkbox" checked disabled>
+                <span class="swatch-circle" aria-hidden="true"></span>
+                <span>Fire stations</span>
+            </label>
+            <label class="checkbox-option" data-category="Airport" style="--marker-color:#343e49">
+                <input type="checkbox" checked disabled>
+                <span class="swatch-circle" aria-hidden="true"></span>
+                <span>Airport</span>
+            </label>
+            <label class="checkbox-option" data-category="Water and Sewage" style="--marker-color:#087d6b">
+                <input type="checkbox" checked disabled>
+                <span class="swatch-circle" aria-hidden="true"></span>
+                <span>Water and wastewater facilities</span>
+            </label>
+        </div>
     </section>
     <section class="sidebar-section">
         <h3>Map Legend</h3>
@@ -361,15 +485,46 @@ async function loadGeoJSON(filename) {
     return data;
 }
 
+const sidebar = document.getElementById('sidebar');
+const desktopToggle = document.getElementById('sidebar-toggle');
+const mobileToggle = document.getElementById('mobile-toggle');
+const overlay = document.getElementById('sheet-overlay');
+const mobile = window.matchMedia('(max-width: 767px)');
+
+function setSidebar(open) {
+    sidebar.classList.toggle('sidebar-hidden', !open);
+    sidebar.setAttribute('aria-hidden', String(!open));
+    sidebar.inert = !open;
+    document.getElementById('map').classList.toggle('sidebar-hidden', !mobile.matches && !open);
+    desktopToggle.classList.toggle('sidebar-hidden', !open);
+    desktopToggle.textContent = open ? '◀' : '▶';
+    desktopToggle.setAttribute('aria-expanded', String(open));
+    mobileToggle.classList.toggle('sheet-open', mobile.matches && open);
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    mobileToggle.textContent = mobile.matches && open ? 'Close' : 'Layers';
+    overlay.classList.toggle('active', mobile.matches && open);
+}
+function toggleSidebar() {
+    setSidebar(sidebar.classList.contains('sidebar-hidden'));
+}
+desktopToggle.addEventListener('click', toggleSidebar);
+mobileToggle.addEventListener('click', toggleSidebar);
+overlay.addEventListener('click', () => setSidebar(false));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches) setSidebar(false);
+});
+setSidebar(!mobile.matches);
+mobile.addEventListener('change', () => setSidebar(!mobile.matches));
+
 async function initializeMap() {
     if (!window.L) throw new Error('Leaflet could not load. Check that leaflet.js is beside this HTML file.');
 
-    const map = L.map('map', { minZoom: 7, maxZoom: 18 }).setView([31.95, -98.57], 10);
-   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_2vcy_1_025c4574c20da4ef2887e72e', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 19
-      }).addTo(map);
+    const map = L.map('map', { minZoom: 7, maxZoom: 19 }).setView([31.95, -98.57], 10);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_2vcy_1_025c4574c20da4ef2887e72e', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 19
+    }).addTo(map);
     L.control.scale({ imperial: true, metric: false }).addTo(map);
 
     const [boundary, infrastructure] = await Promise.all([
@@ -380,14 +535,6 @@ async function initializeMap() {
     const assets = infrastructure.features.map(({ geometry, properties }) => ({
         ...properties, lng: geometry.coordinates[0], lat: geometry.coordinates[1]
     }));
-    const categories = {
-        'Healthcare': ['Healthcare facilities', '#ab3152'],
-        'School': ['Schools', '#216196'],
-        'Police': ['Police stations', '#6c45a1'],
-        'Fire': ['Fire stations', '#c45120'],
-        'Airport': ['Airport', '#343e49'],
-        'Water and Sewage': ['Water and wastewater facilities', '#087d6b']
-    };
     const rings = (county.type === 'Polygon' ? [county.coordinates] : county.coordinates)
         .map(polygon => polygon[0].map(([lng, lat]) => [lat, lng]));
     L.polygon([
@@ -413,28 +560,34 @@ async function initializeMap() {
         for (const asset of records) {
             const item = addText(popup, 'section', 'popup-asset', '');
             addText(item, 'div', 'popup-title', asset.name);
-            addText(item, 'div', 'popup-key', categories[asset.category][0]);
-            for (const [label, value] of [['Built / opened', asset.built], ['Renovated / expanded', asset.renovated]]) {
-                if (!value) continue;
+            for (const [label, value] of [
+                ['Class', asset.category],
+                ['Year built', asset.built],
+                ['Year renovated', asset.renovated]
+            ]) {
                 const row = addText(item, 'div', 'popup-row', '');
                 addText(row, 'span', 'popup-key', label);
-                addText(row, 'span', 'popup-val', value);
+                addText(row, 'span', 'popup-val', value || 'N/A');
             }
-            if (asset.description) addText(item, 'p', 'popup-description', asset.description);
+            const sourceRow = addText(item, 'div', 'popup-row', '');
+            addText(sourceRow, 'span', 'popup-key', 'Source');
             if (asset.source) {
-                const link = addText(item, 'a', '', 'Source');
+                const link = addText(sourceRow, 'a', 'popup-val', 'Link');
                 link.href = asset.source;
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';
-            } else if (asset.sourceText) {
-                addText(item, 'p', 'popup-key', asset.sourceText);
+                link.setAttribute('aria-label', 'Source for ' + asset.name);
+            } else {
+                addText(sourceRow, 'span', 'popup-val', asset.sourceText || 'N/A');
             }
         }
         return popup;
     }
 
-    const options = document.getElementById('layer-options');
-    for (const [category, [label, color]] of Object.entries(categories)) {
+    for (const option of document.querySelectorAll('#layer-options [data-category]')) {
+        const category = option.dataset.category;
+        const color = option.style.getPropertyValue('--marker-color');
+        const checkbox = option.querySelector('input');
         const records = assets.filter(asset => asset.category === category);
         const sites = new Map();
         for (const asset of records) {
@@ -442,7 +595,7 @@ async function initializeMap() {
             if (!sites.has(coordinates)) sites.set(coordinates, []);
             sites.get(coordinates).push(asset);
         }
-        const layer = L.layerGroup().addTo(map);
+        const layer = L.layerGroup();
         for (const recordsAtSite of sites.values()) {
             const { lat, lng } = recordsAtSite[0];
             const names = recordsAtSite.map(asset => asset.name).join(' / ');
@@ -457,59 +610,21 @@ async function initializeMap() {
             });
             marker.bindPopup(() => assetPopup(recordsAtSite), { maxHeight: 260 }).addTo(layer);
         }
-        const option = addText(options, 'label', 'checkbox-option', '');
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.checked = true;
-        option.append(checkbox);
-        const swatch = addText(option, 'span', 'swatch-circle', '');
-        swatch.style.backgroundColor = color;
-        swatch.style.borderColor = color;
-        swatch.setAttribute('aria-hidden', 'true');
-        addText(option, 'span', '', label + ' (' + records.length + ')');
+        if (checkbox.checked) layer.addTo(map);
+        checkbox.disabled = false;
         checkbox.addEventListener('change', () => {
             if (checkbox.checked) layer.addTo(map);
             else layer.removeFrom(map);
         });
     }
 
-    const sidebar = document.getElementById('sidebar');
-    const desktopToggle = document.getElementById('sidebar-toggle');
-    const mobileToggle = document.getElementById('mobile-toggle');
-    const overlay = document.getElementById('sheet-overlay');
-    const mobile = window.matchMedia('(max-width: 767px)');
-
-    function setSidebar(open) {
-        sidebar.classList.toggle('sidebar-hidden', !open);
-        sidebar.setAttribute('aria-hidden', String(!open));
-        sidebar.inert = !open;
-        map.getContainer().classList.toggle('sidebar-hidden', !mobile.matches && !open);
-        desktopToggle.classList.toggle('sidebar-hidden', !open);
-        desktopToggle.textContent = open ? '◀' : '▶';
-        desktopToggle.setAttribute('aria-expanded', String(open));
-        mobileToggle.classList.toggle('sheet-open', mobile.matches && open);
-        mobileToggle.setAttribute('aria-expanded', String(open));
-        mobileToggle.textContent = mobile.matches && open ? 'Close' : 'Layers';
-        overlay.classList.toggle('active', mobile.matches && open);
-    }
-    function toggleSidebar() {
-        setSidebar(sidebar.classList.contains('sidebar-hidden'));
-    }
-    desktopToggle.addEventListener('click', toggleSidebar);
-    mobileToggle.addEventListener('click', toggleSidebar);
-    overlay.addEventListener('click', () => setSidebar(false));
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && mobile.matches) setSidebar(false);
-    });
     map.getContainer().addEventListener('transitionend', event => {
         if (event.propertyName === 'left') map.invalidateSize();
     });
     mobile.addEventListener('change', () => {
-        setSidebar(!mobile.matches);
         map.invalidateSize();
         map.fitBounds(countyLayer.getBounds(), { padding: [24, 24] });
     });
-    setSidebar(!mobile.matches);
     status.hidden = true;
 }
 
