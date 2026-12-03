@@ -425,42 +425,33 @@ Reference: /usr/share/common-licenses/GPL-3
         <div id="layer-options">
             <label class="checkbox-option" data-category="Healthcare" style="--marker-color:#ab3152">
                 <input type="checkbox" checked disabled>
-                <span class="swatch-circle" aria-hidden="true"></span>
-                <span>Healthcare facilities</span>
+                <span class="swatch-circle" aria-hidden="true"></span>                <span>Healthcare facilities<span class="asset-count"></span></span>
             </label>
             <label class="checkbox-option" data-category="School" style="--marker-color:#216196">
                 <input type="checkbox" checked disabled>
                 <span class="swatch-circle" aria-hidden="true"></span>
-                <span>Schools</span>
+                <span>Schools<span class="asset-count"></span></span>
             </label>
             <label class="checkbox-option" data-category="Police" style="--marker-color:#6c45a1">
                 <input type="checkbox" checked disabled>
                 <span class="swatch-circle" aria-hidden="true"></span>
-                <span>Police stations</span>
+                <span>Police stations<span class="asset-count"></span></span>
             </label>
             <label class="checkbox-option" data-category="Fire" style="--marker-color:#c45120">
                 <input type="checkbox" checked disabled>
                 <span class="swatch-circle" aria-hidden="true"></span>
-                <span>Fire stations</span>
+                <span>Fire stations<span class="asset-count"></span></span>
             </label>
             <label class="checkbox-option" data-category="Airport" style="--marker-color:#343e49">
                 <input type="checkbox" checked disabled>
                 <span class="swatch-circle" aria-hidden="true"></span>
-                <span>Airport</span>
+                <span>Airport<span class="asset-count"></span></span>
             </label>
             <label class="checkbox-option" data-category="Water and Sewage" style="--marker-color:#087d6b">
                 <input type="checkbox" checked disabled>
                 <span class="swatch-circle" aria-hidden="true"></span>
-                <span>Water and wastewater facilities</span>
+                <span>Water and wastewater facilities<span class="asset-count"></span></span>
             </label>
-        </div>
-    </section>
-    <section class="sidebar-section">
-        <h3>Map Legend</h3>
-        <div class="checkbox-option">
-            <span class="swatch-line" style="background:#0B2E59; margin-right:8px"></span>
-            Comanche County boundary
-        </div>
     </section>
     <section class="sidebar-section">
         <h3>Data Sources</h3>
@@ -588,6 +579,7 @@ async function initializeMap() {
         const color = option.style.getPropertyValue('--marker-color');
         const checkbox = option.querySelector('input');
         const records = assets.filter(asset => asset.category === category);
+        option.querySelector('.asset-count').textContent = ' (' + records.length + ')';
         const sites = new Map();
         for (const asset of records) {
             const coordinates = [asset.lat, asset.lng].join(',');
