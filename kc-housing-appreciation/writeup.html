@@ -8,53 +8,73 @@
   <link rel="stylesheet" href="../styles.css"/>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-  <style>
-    /* ── Writeup-specific only — not in styles.css ── */
-    pre {
-      background: var(--accent-lt);
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--accent);
-      border-radius: 4px;
-      padding: 1rem 1.2rem;
-      font-family: monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      color: var(--accent);
-      overflow-x: auto;
-      margin: 1.4rem 0;
-      white-space: pre;
-    }
+<style>
+  /* Writeup-specific styles */
+  pre {
+    background: var(--accent-lt);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    font-family: monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--accent);
+    overflow-x: auto;
+    margin: 1.4rem 0;
+    white-space: pre;
+  }
 
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
 
+  @media (max-width: 600px) {
     .coverage-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin: 2rem 0;
+      grid-template-columns: 1fr;
     }
+  }
 
-    @media (max-width: 600px) {
-      .coverage-grid { grid-template-columns: 1fr; }
-    }
+  .equation {
+    margin: 1.75rem 0;
+    text-align: center;
+    font-size: 1.05rem;
+  }
 
-    .equation{margin:1.75rem 0;text-align:center;font-size:1.05rem;}
+  .toc-sublist {
+    margin: 0.35rem 0 0.6rem 1rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid var(--rule);
+  }
 
-    .toc-sublist{margin:.35rem 0 .6rem 1rem;padding-left:.8rem;border-left:1px solid var(--rule);} .toc-sublist .toc-link{font-size:.92rem;}
+  .toc-sublist .toc-link {
+    font-size: 0.92rem;
+  }
 
-    .section-rule {
-      border: none;
-      border-top: 1px solid var(--rule);
-      margin: 3rem 0;
-    }
+  .container--prose > .repo-strip {
+    margin-block: 1.25rem 0;
+  }
 
-    .container--prose > .repo-strip {
-  margin-block: 1.25rem 0;
-}
+  .container--prose > section,
+  .project-content > section {
+    padding-block: 1.5rem;
+  }
 
-.container--prose > #overview {
-  padding-top: 1.5rem;
-}
-  </style>
+  /* Keep the divider before the main analysis. */
+  .section-rule {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1rem 0;
+  }
+
+  /* Use the existing section borders within the analysis. */
+  .project-content > .section-rule {
+    display: none;
+  }
+</style>
 
   <script src="../site.js" defer></script>
 </head>
