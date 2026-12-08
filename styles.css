@@ -233,7 +233,6 @@ header {
   padding: 3.5rem 0 2.5rem;
   text-align: center;
 }
-
 .eyebrow {
   font-family: var(--sans);
   font-size: 0.72rem;
@@ -244,28 +243,23 @@ header {
   margin-bottom: 1rem;
 }
 
+.writeup-subtitle {
+  margin: 0.5rem 0 0.75rem;
+  font-family: var(--sans);
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 h1 {
   font-family: var(--serif);
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 700;
   line-height: 1.2;
   max-width: 720px;
-  margin: 0 auto 0.75rem;
+  margin: 0 auto 1.2rem;
   color: var(--ink);
 }
-
-.writeup-subtitle {
-  max-width: 720px;
-  margin: 0 auto 0.8rem;
-  font-family: var(--serif);
-  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--accent);
-  text-wrap: balance;
-}
-
 .meta {
   font-family: var(--sans);
   font-size: 0.85rem;
@@ -274,7 +268,6 @@ h1 {
   color: var(--muted);
   margin-top: 0.8rem;
 }
-
 .tool-badges {
   display: flex;
   gap: 0.5rem;
@@ -846,8 +839,8 @@ tr.total-row > :is(th, td) {
 
 /* ── Repo Strip ── */
 
-/* Shared strip styles, also used by standalone repository links. */
-.repo-strip {
+/* Explicit stacked variant. */
+.repo-strip--stacked {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -864,24 +857,23 @@ tr.total-row > :is(th, td) {
   text-decoration: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.repo-strip:hover {
+.repo-strip--stacked:hover {
   border-color: var(--accent);
   box-shadow: 0 2px 12px rgba(26,58,92,0.08);
   text-decoration: none;
 }
-.repo-strip svg { flex-shrink: 0; color: var(--accent); }
+.repo-strip--stacked svg { flex-shrink: 0; color: var(--accent); }
 .repo-label { font-family: monospace; font-size: 0.82rem; color: var(--accent); font-weight: 400; }
 .repo-arrow { margin-left: auto; color: var(--muted); transition: transform 0.2s ease; }
-.repo-strip:hover .repo-arrow { transform: translateX(4px); }
+.repo-strip--stacked:hover .repo-arrow { transform: translateX(4px); }
 
-/* Stack link groups by default. Keep the old modifier for existing pages. */
-:is(.repo-strip--stacked, .repo-strip:where(:has(> a):not(.repo-strip--horizontal))) {
+.repo-strip--stacked {
   flex-direction: column;
   align-items: stretch;
   gap: 0.5rem;
   text-decoration: none;
 }
-:is(.repo-strip--stacked, .repo-strip:where(:has(> a):not(.repo-strip--horizontal))) a {
+.repo-strip--stacked a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -892,12 +884,12 @@ tr.total-row > :is(th, td) {
   border-bottom: 1px solid var(--rule);
   transition: color 0.2s ease;
 }
-:is(.repo-strip--stacked, .repo-strip:where(:has(> a):not(.repo-strip--horizontal))) a:last-child { border-bottom: none; }
-:is(.repo-strip--stacked, .repo-strip:where(:has(> a):not(.repo-strip--horizontal))) a:hover { color: var(--accent); text-decoration: none; }
-:is(.repo-strip--stacked, .repo-strip:where(:has(> a):not(.repo-strip--horizontal))) a:hover .repo-arrow { transform: translateX(4px); }
+.repo-strip--stacked a:last-child { border-bottom: none; }
+.repo-strip--stacked a:hover { color: var(--accent); text-decoration: none; }
+.repo-strip--stacked a:hover .repo-arrow { transform: translateX(4px); }
 
-/* Horizontal repo button bar */
-.repo-strip--horizontal {
+/* Horizontal buttons are the default for groups and standalone links. */
+:is(.repo-strip, .repo-strip--horizontal):not(a, .repo-strip--stacked) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -908,9 +900,11 @@ tr.total-row > :is(th, td) {
   box-shadow: none;
 }
 
-.repo-strip--horizontal a {
+:is(a.repo-strip, a.repo-strip--horizontal, :is(.repo-strip, .repo-strip--horizontal) > a):not(.repo-strip--stacked, .repo-strip--stacked > a) {
   display: flex;
   flex: 1 1 180px;
+  min-width: 0;
+  text-align: center;
   justify-content: center;
   align-items: center;
   gap: 0.55rem;
@@ -935,33 +929,37 @@ tr.total-row > :is(th, td) {
     transform .15s ease;
 }
 
-.repo-strip--horizontal a:hover {
+:is(a.repo-strip, a.repo-strip--horizontal, :is(.repo-strip, .repo-strip--horizontal) > a):not(.repo-strip--stacked, .repo-strip--stacked > a):hover {
   border-color: var(--accent);
   box-shadow: 0 2px 12px rgba(26,58,92,.08);
   transform: translateY(-1px);
   text-decoration: none;
 }
 
-.repo-strip--horizontal svg {
+:is(a.repo-strip, a.repo-strip--horizontal, :is(.repo-strip, .repo-strip--horizontal) > a):not(.repo-strip--stacked, .repo-strip--stacked > a) svg {
   color: var(--accent);
   flex-shrink: 0;
 }
 
-.repo-strip--horizontal .repo-label {
+:is(a.repo-strip, a.repo-strip--horizontal, :is(.repo-strip, .repo-strip--horizontal) > a):not(.repo-strip--stacked, .repo-strip--stacked > a) .repo-label {
   color: var(--accent);
   font-family: monospace;
   font-size: 0.82rem;
   font-weight: 400;
 }
 
-.repo-strip--horizontal .repo-arrow {
+:is(a.repo-strip, a.repo-strip--horizontal, :is(.repo-strip, .repo-strip--horizontal) > a):not(.repo-strip--stacked, .repo-strip--stacked > a) .repo-arrow {
   display: none;
+}
+
+/* A standalone anchor takes the width of its parent. */
+:is(a.repo-strip, a.repo-strip--horizontal):not(.repo-strip--stacked) {
+  margin: 2.4rem 0;
 }
 
 @media (max-width: 600px) {
   .repo-strip { flex-wrap: wrap; gap: 0.5rem; }
   .repo-label {
-    font-size: 0.75rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
