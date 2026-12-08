@@ -975,6 +975,14 @@ tr.total-row > :is(th, td) {
   .repo-arrow { margin-left: 0; }
 }
 
+/* Standalone link or a strip containing exactly one link */
+a.repo-strip:not(.repo-strip--stacked),
+.repo-strip:not(.repo-strip--stacked) > a:only-child {
+  width: min(100%, max(33.333%, 180px));
+  flex: 0 0 auto;
+  margin-inline: auto;
+}
+
 /* ============================================================
    10. Footer
    ============================================================ */
