@@ -1,0 +1,23 @@
+/* ============================================================
+Stylesheet for tables in self-storage underwriting writeup
+   ============================================================ */
+
+#storage-valuation table {
+  table-layout: fixed;
+}
+
+#storage-valuation table th,
+#storage-valuation table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+#storage-valuation thead th:last-child {
+  width: 8rem;
+}
+
+#storage-valuation td[data-noi],
+#storage-valuation #storage-total-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

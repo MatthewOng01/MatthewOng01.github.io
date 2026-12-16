@@ -1,0 +1,177 @@
+---
+title: "Self-Storage Acquisition Underwriting"
+subtitle: "A $10 Million 1031 Exchange Case Study"
+date: "2026-10-10"
+date-format: "MMMM YYYY"
+category: "Real Estate Financial Analysis"
+tools:
+  - Excel
+  - Market and Supply Analysis
+  - Underwriting
+  - Financial Modeling
+  - Capitalization Rate Analysis
+format:
+  html:
+    theme: none
+    template: writeup-template.html
+---
+
+## Case Study Scenario
+
+A buyer is evaluating three Texas self-storage properties as potential acquisitions for a $10 million 1031 exchange. I underwrote each property to estimate its value, assess its investment potential, and recommend whether to pursue it at the seller’s asking price.
+
+### Offering Memoranda
+
+- [Place Holder Storage · Magnolia, TX (PDF)](pdfs/place-holder-storage-OM.pdf){target="_blank" rel="noopener"}
+- [County Seat Self Storage · Coldspring, TX (PDF)](pdfs/county-seat-OM.pdf){target="_blank" rel="noopener"}
+- [Seaside Storage · Sinton, TX (PDF)](pdfs/seaside-storage-OM.pdf){target="_blank" rel="noopener"}
+
+## Executive Summary
+
+```{=html}
+<div id="storage-valuation">
+  <label for="storage-cap-rate">Cap rate</label>
+  <input id="storage-cap-rate" type="range"
+         min="5" max="14" step="0.5" value="8">
+  <output for="storage-cap-rate">8%</output>
+
+  <div class="data-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Property</th>
+          <th scope="col">Seller's Asking Price<br>(Cap Rate)</th>
+          <th scope="col">Seller's Projected NOI</th>
+          <th scope="col">Underwritten NOI with Market Rents</th>
+          <th scope="col">Implied Value with Market Rents</th>
+        </tr>
+      </thead>
+      <tbody>
+  <tr>
+    <th scope="row">Place Holder Storage<br>Magnolia, TX</th>
+    <td>$1,495,000<br>(5.27%)</td>
+    <td>$78,860</td>
+    <td>$111,268</td>
+    <td data-noi="111268">$1,390,850</td>
+  </tr>
+  <tr>
+    <th scope="row">County Seat Self Storage<br>Coldspring, TX</th>
+    <td>$2,950,000<br>(6.30%)</td>
+    <td>$185,938</td>
+    <td>$246,238</td>
+    <td data-noi="246238.312">$3,077,979</td>
+  </tr>
+  <tr>
+    <th scope="row">Seaside Storage<br>Sinton, TX</th>
+    <td>$4,500,000<br>(5.61%)</td>
+    <td>$252,593</td>
+    <td>$325,385</td>
+    <td data-noi="325385">$4,067,313</td>
+  </tr>
+</tbody>
+      <tfoot>
+        <tr class="total-row">
+          <th scope="row">Total</th>
+          <td>$8,945,000</td>
+          <td scope="row">  </td>
+          <td scope="row">  </td>
+          <td id="storage-total-value">$8,536,141</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const section = document.getElementById("storage-valuation");
+    const slider = section.querySelector("input");
+    const capRateLabel = section.querySelector("output");
+    const valueCells = section.querySelectorAll("[data-noi]");
+    const totalValueCell = section.querySelector("#storage-total-value");
+
+    const dollars = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    function updateValues() {
+      const capRatePercent = Number(slider.value);
+      const capRate = capRatePercent / 100;
+      let totalValue = 0;
+
+      capRateLabel.value = `${capRatePercent}%`;
+      slider.setAttribute("aria-valuetext", `${capRatePercent}%`);
+
+      for (const cell of valueCells) {
+        const value = Number(cell.dataset.noi) / capRate;
+        cell.textContent = dollars.format(value);
+        totalValue += value;
+      }
+
+      totalValueCell.textContent = dollars.format(totalValue);
+    }
+
+    slider.addEventListener("input", updateValues);
+    updateValues();
+  })();
+</script>
+```
+
+**Recommendation. Pass on the three-property package at the combined asking price and pursue further due diligence on County Seat.** At an 8% cap rate, the market-rent scenario supports a combined value of $8.54 million, approximately $409,000 below the sellers’ combined asking price of $8.95 million. Place Holder and Seaside both fall short of their individual asking prices under this scenario.
+
+County Seat is the only property whose modeled value exceeds its asking price. If County Seat achieves modeled market rent, annual NOI would rise from the seller’s projected $185,938 to approximately $246,238. At an 8% cap rate, that NOI supports a value of $3.08 million, about $128,000 above the $2.95 million asking price before capital costs
+
+## Limitations
+
+Comparable rent data is limited. The rent survey is dated and does not match unit type and size for all properties. Comparable data is drawn from property websites.
+
+The offering memoranda may no longer reflect current market conditions. The underwritten cap rates are not necessarily comparable to today's market. The analysis is based on the sellers’ projections and does not include a full market study or appraisal.
+
+
+### Place Holder Storage · Magnolia, TX
+
+Place Holder currently charges $60 per outdoor parking space per month, compared with a median of $224 among comparable facilities. The square footage of Place Holder’s outdoor spaces is unavailable, so the comparison is based on rent per space. 
+
+Place Holder charges $0.28 per square foot per month for canopy parking, below the comparable median of $0.33. This suggests some room to raise canopy rents.
+
+
+![The graph shows the distribution of comparable rents for each unit type along with the median rent.](images/place-holder-rent-comps-chart-and-table.png){width="100%"}
+
+Most comparable spaces include RV power hookups. Adding hookups could support higher rents, though the rent premium would need to justify the installation cost.
+
+Beyond a potential increase in canopy rents, the main opportunity to add value would require capital investment in RV power hookups or other amenities. I recommend passing at the asking price.
+
+The comparable properties are:
+
+![ ](images/place-holder-comp-sources.png){width="100%"}
+
+
+### County Seat Self Storage · Coldspring, TX
+
+County Seat has five different unit types without climate control and three canopy parking types. The analysis shows that County Seat's storage units are above market rents for similar unit sizes in the area. There is potential to increase parking rent from roughly $0.28 per square foot per month to the median of $0.33. 
+
+Raising parking rents to the modeled levels increases annual NOI by approximately $60,300 over the seller’s projection. At an 8% cap rate, the resulting NOI supports an implied value of $3.08 million, about $128,000 above the asking price before capital costs.
+
+![ ](images/county-seat-rent-comps-chart-and-table.png){width="100%"}
+
+![ ](images/county-seat-comp-sources.png){width="100%"}
+
+
+### Seaside Storage · Sinton, TX
+
+Seaside Storage has 15 different unit types without climate control and parking spaces. The analysis shows the majority of Seaside's storage units are priced below the market for similar unit sizes in the area. 
+
+There are limited comparable rents for their larger shipping containers and parking. Seaside currently is 30 cents per square foot above the other shipping container rents in the area, but shipping containers are only 50% occupied. 
+
+![ ](images/seaside-rent-comps-chart-and-table.png){width="100%"}
+
+![ ](images/seaside-comp-sources.png){width="100%"}
+
+There is potential to increase rents on the larger storage units and increase shipping container occupancy. Therefore, there is some opportunity to add value to the property. However, the property is not recommended for acquisition at the asking price.
+
+
+## Excel Documentation
+
+[Underwriting NOI and Cap Rate (Excel)](Underwriting.xlsx){target="_blank" rel="noopener"}
