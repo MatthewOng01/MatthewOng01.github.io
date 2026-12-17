@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate a development project’s stabilized yield, value and profit.">
+<title>Development Feasibility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script src="../assets/finance.js" defer></script>
+<script src="../assets/ui.js" defer></script>
+<script src="./development.js" defer></script>
+</head>
+<body class="loan-calculator" data-tool="development">
+<nav class="back-nav" aria-label="Calculator navigation"><div class="container"><a class="back-link" href="../index.html">← All calculators</a></div></nav>
+<header><div class="container container--prose">
+<p class="eyebrow">Development · Underwriting</p><h1>Development Feasibility</h1>
+<p class="writeup-subtitle">Compare stabilized value with the cost to build and carry a project.</p></div></header>
+<main class="container calc-content">
+<div class="layout"><section class="panel" aria-labelledby="inputs-heading">
+<div class="top"><h2 id="inputs-heading">Project assumptions</h2><button type="reset" form="assumptions">Reset example</button></div>
+<form id="assumptions" novalidate><div class="fields">
+<div class="field"><label for="noi">Stabilized annual NOI ($)</label><input id="noi" type="number" inputmode="decimal" min="0" step="any" value="650000" required></div>
+<div class="field"><label for="base">Development cost before interest ($)</label><input id="base" type="number" inputmode="decimal" min="0.01" step="any" value="10000000" required></div>
+<div class="field"><label for="cap">Market cap rate (%)</label><input id="cap" type="number" inputmode="decimal" min="0.01" max="100" step="any" value="5.5" required></div>
+<div class="field"><label for="draw">Total construction loan drawn ($)</label><input id="draw" type="number" inputmode="decimal" min="0" step="any" value="6500000" required></div>
+<div class="field"><label for="rate">Construction interest rate (%)</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="7" required></div>
+<div class="field"><label for="construction">Construction period (months)</label><input id="construction" type="number" inputmode="decimal" min="0" step="any" value="18" required></div>
+<div class="field"><label for="lease">Post-construction lease-up (months)</label><input id="lease" type="number" inputmode="decimal" min="0" step="any" value="6" required></div>
+</div><p class="hint">Enter land, hard costs, soft costs and contingency in development cost. Exclude interest so it isn’t counted twice.</p><p id="validation" class="status" role="status"></p></form></section>
+<section aria-label="Development results" aria-live="polite" aria-atomic="true">
+<div class="panel debt"><div class="row"><h2>Profit on cost</h2><strong id="poc-output">—</strong></div><p id="poc-detail" class="sub">—</p></div><div class="results">
+<article class="metric"><div class="row"><h3>Estimated interest carry</h3><output id="carry-output">—</output></div><p class="formula">Loan × annual rate × (construction months ÷ 2 + lease-up months) ÷ 12</p><p class="numbers" id="carry-detail">—</p></article>
+<article class="metric"><div class="row"><h3>Total development cost</h3><output id="cost-output">—</output></div><p class="formula">Development cost before interest + estimated interest carry</p><p class="numbers" id="cost-detail">—</p></article>
+<article class="metric"><div class="row"><h3>Yield on cost</h3><output id="yield-output">—</output></div><p class="formula">Stabilized annual NOI ÷ total development cost</p><p class="numbers" id="yield-detail">—</p></article>
+<article class="metric"><div class="row"><h3>Development spread</h3><output id="spread-output">—</output></div><p class="formula">Yield on cost − market cap rate</p><p class="numbers" id="spread-detail">—</p></article>
+<article class="metric"><div class="row"><h3>Stabilized value</h3><output id="value-output">—</output></div><p class="formula">Stabilized annual NOI ÷ market cap rate</p><p class="numbers" id="value-detail">—</p></article>
+<article class="metric"><div class="row"><h3>Illustrative development profit</h3><output id="profit-output">—</output></div><p class="formula">Stabilized value − total development cost</p><p class="numbers" id="profit-detail">—</p></article>
+</div></section></div>
+<section class="panel explain" aria-labelledby="formula-heading"><h2 id="formula-heading">How to read the results</h2>
+<p><strong>Profit on cost</strong> = illustrative development profit ÷ total development cost. The development spread compares the return on what you spend with the cap rate used to value the finished property.</p>
+<p><strong>Try it:</strong> Increase post-construction lease-up from 6 to 12 months without changing NOI or the cap rate. Stabilized value stays fixed, but added carry lowers profit and yield on cost.</p>
+<p class="fine">Illustrative interest-only carry assumes equal draws during construction and a fully drawn balance through lease-up. It holds the rate constant and excludes fees, compounding, loan paydowns, sales costs, operating deficits and any operating cash flow during lease-up. This is not a cash-flow forecast or an IRR.</p>
+</section><noscript><p>Enable JavaScript to calculate project results.</p></noscript></main>
+<footer><div class="container footer-content">
+<span>Matthew Ong &middot; Real Estate &amp; Economic Analysis</span>
+<div class="footer-links"><a href="https://www.linkedin.com/in/matthewong01/">LinkedIn</a><span>&middot;</span><a href="https://github.com/MatthewOng01">GitHub</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calculate the cash required to refinance a commercial real estate loan.">
+<title>Refinance Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script src="../assets/finance.js" defer></script>
+<script src="../assets/ui.js" defer></script>
+<script src="./refinance.js" defer></script>
+</head>
+<body class="loan-calculator" data-tool="refinance">
+<nav class="back-nav" aria-label="Calculator navigation"><div class="container"><a class="back-link" href="../index.html">← All calculators</a></div></nav>
+<header><div class="container container--prose"><p class="eyebrow">Capital Markets · Underwriting</p><h1>Refinance Calculator</h1><p class="writeup-subtitle">Separate what the property is worth from what the next loan can pay off.</p></div></header>
+<main class="container calc-content"><div class="layout">
+<section class="panel" aria-labelledby="inputs-heading"><div class="top"><h2 id="inputs-heading">Deal and refinance assumptions</h2><button type="reset" form="assumptions">Reset example</button></div>
+<form id="assumptions" novalidate><div class="fields">
+<div class="field"><label for="mode">Original payment type</label><select id="mode"><option value="io">Interest-only</option><option value="amort">Amortizing</option></select></div>
+<div class="field"><label for="price">Original price ($)</label><input id="price" type="number" inputmode="decimal" min=".01"  step="any" value="10000000" required></div>
+<div class="field"><label for="entry">Original cap rate (%)</label><input id="entry" type="number" inputmode="decimal" min=".01"  step="any" value="5" required></div>
+<div class="field"><label for="growth">Cumulative NOI growth (%)</label><input id="growth" type="number" inputmode="decimal" min="-100"  step="any" value="10" required></div>
+<div class="field"><label for="old-ltv">Original LTV (%)</label><input id="old-ltv" type="number" inputmode="decimal" min="0" max=100 step="any" value="75" required></div>
+<div class="field"><label for="old-rate">Original coupon (%)</label><input id="old-rate" type="number" inputmode="decimal" min="0"  step="any" value="3.38" required></div>
+<div class="field"><label for="term">Years to original maturity</label><input id="term" type="number" inputmode="decimal" min="0"  step="any" value="5" required></div>
+<div class="field"><label for="old-years">Original amortization (years)</label><input id="old-years" type="number" inputmode="decimal" min="1"  step="any" value="30" required></div>
+<div class="field"><label for="cap">Current cap rate (%)</label><input id="cap" type="number" inputmode="decimal" min=".01"  step="any" value="5.5" required></div>
+<div class="field"><label for="rate">Refinance coupon (%)</label><input id="rate" type="number" inputmode="decimal" min="0"  step="any" value="6" required></div>
+<div class="field"><label for="years">Refinance amortization (years)</label><input id="years" type="number" inputmode="decimal" min="1"  step="any" value="30" required></div>
+<div class="field"><label for="dscr">Minimum DSCR (×)</label><input id="dscr" type="number" inputmode="decimal" min=".01"  step="any" value="1.25" required></div>
+<div class="field"><label for="ltv">Maximum refinance LTV (%)</label><input id="ltv" type="number" inputmode="decimal" min="0" max=100 step="any" value="70" required></div>
+<div class="field"><label for="fee">Origination fee (%)</label><input id="fee" type="number" inputmode="decimal" min="0" max=100 step="any" value="1" required></div></div><p id="validation" class="status" role="status"></p></form></section>
+<section aria-label="Refinance results" aria-live="polite" aria-atomic="true">
+<div class="panel debt"><div class="row"><h2>Cash needed at refinance</h2><strong id="gap">—</strong></div><p class="formula">Max(0, maturing principal − net refinance proceeds)</p><p class="numbers" id="gap-detail"></p></div>
+<div class="results"><article class="metric"><div class="row"><h3>Current property value</h3><output id="value">—</output></div><p class="formula">Current NOI ÷ current cap rate</p><p class="numbers" id="value-detail"></p></article>
+<article class="metric"><div class="row"><h3>Change in value</h3><output id="change">—</output></div><p class="formula">Current value ÷ original price − 1</p><p class="numbers" id="change-detail"></p></article>
+<article class="metric"><div class="row"><h3>Maturing principal</h3><output id="payoff">—</output></div><p class="formula">Original loan amount if interest-only; otherwise the remaining amortized balance</p><p class="numbers" id="payoff-detail"></p></article>
+<article class="metric"><div class="row"><h3>DSCR limit</h3><output id="coverage">—</output></div><p class="formula">(Current NOI ÷ minimum DSCR) ÷ annual mortgage constant</p><p class="numbers" id="coverage-detail"></p></article>
+<article class="metric"><div class="row"><h3>LTV limit</h3><output id="leverage">—</output></div><p class="formula">Current value × maximum refinance LTV</p><p class="numbers" id="leverage-detail"></p></article>
+<article class="metric"><div class="row"><h3>Net refinance proceeds</h3><output id="net">—</output></div><p class="formula">Lesser of DSCR and LTV limits × (1 − origination fee)</p><p class="numbers" id="net-detail"></p></article></div></section></div>
+<section class="panel explain" aria-labelledby="formula-heading"><h2 id="formula-heading">How to read the refinance gap</h2>
+<p><strong>Current NOI</strong> = original price × original cap rate × (1 + cumulative NOI growth). The new cap rate determines the modeled property value, not the loan coupon.</p>
+<p><strong>Amortized payoff</strong> is the present value, at the original loan rate, of the remaining scheduled payments. If the original loan is interest-only, the entire original principal remains due.</p>
+<p><strong>Annual mortgage constant</strong> = 12 × r ÷ [1 − (1 + r)<sup>−n</sup>], where r is the monthly refinance rate and n is the number of monthly amortization payments. At 0%, use 12 ÷ n.</p>
+<p><strong>Try it:</strong> Change the original payment type to Amortizing. The property value and new loan terms stay the same, but five years of principal payments shrink the refinance gap.</p>
+<p class="fine">Illustrative only. New debt is amortizing. Excludes reserves, prepayment penalties, and closing costs other than the entered origination fee.</p>
+</section><noscript><p>Enable JavaScript to calculate the refinance gap.</p></noscript></main>
+<footer><div class="container footer-content">
+<span>Matthew Ong &middot; Real Estate &amp; Economic Analysis</span>
+<div class="footer-links"><a href="https://www.linkedin.com/in/matthewong01/">LinkedIn</a><span>&middot;</span><a href="https://github.com/MatthewOng01">GitHub</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Size a commercial real estate loan using the most restrictive lender test.">
+<title>Maximum Loan Size</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script src="../assets/finance.js" defer></script>
+<script src="../assets/ui.js" defer></script>
+<script src="../assets/tools.js" defer></script>
+</head>
+<body class="loan-calculator" data-tool="sizing">
+<nav class="back-nav" aria-label="Calculator navigation"><div class="container"><a class="back-link" href="../index.html">← All calculators</a></div></nav>
+<header><div class="container container--prose">
+<p class="eyebrow">Capital Markets · Underwriting</p><h1>Maximum Loan Size</h1>
+<p class="writeup-subtitle">Find the lending test that sets the ceiling.</p></div></header>
+<main class="container calc-content">
+<div class="layout">
+<section class="panel" aria-labelledby="inputs-heading"><div class="top"><h2 id="inputs-heading">Deal and lender assumptions</h2><button type="reset" form="assumptions">Reset example</button></div>
+<form id="assumptions" novalidate><div class="fields">
+<div class="field"><label for="noi">Annual NOI ($)</label><input id="noi" type="number" inputmode="decimal" min="0" step="any" value="550000" required></div>
+<div class="field"><label for="cost">Total project cost ($)</label><input id="cost" type="number" inputmode="decimal" min=".01" step="any" value="10000000" required><p class="hint">Lender-eligible cost</p></div>
+<div class="field"><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="6" required></div>
+<div class="field"><label for="mode">Payment type</label><select id="mode"><option value="amort">Amortizing</option><option value="io">Interest-only</option></select></div>
+<div class="field"><label for="years">Amortization (years)</label><input id="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="30" required><p class="hint" id="term-hint">Payment schedule, not maturity</p></div>
+<div class="field"><label for="minimum-dscr">Minimum DSCR (×)</label><input id="minimum-dscr" type="number" inputmode="decimal" min=".01" step="any" value="1.25" required></div>
+<div class="field"><label for="maximum-ltc">Maximum LTC (%)</label><input id="maximum-ltc" type="number" inputmode="decimal" min="0" max="100" step="any" value="65" required></div>
+<div class="field"><label for="minimum-dy">Minimum debt yield (%)</label><input id="minimum-dy" type="number" inputmode="decimal" min=".01" step="any" value="8.5" required></div>
+</div><p id="validation" class="status" role="status"></p></form></section>
+<section aria-label="Loan limits" aria-live="polite" aria-atomic="true">
+<div class="panel debt"><div class="row"><h2>Maximum loan</h2><strong id="max-loan">—</strong></div><p class="sizing-limiter sub" id="binding">—</p></div>
+<div class="results">
+<article class="metric" id="dscr-row"><div class="row"><h3>DSCR limit</h3><output id="dscr-limit">—</output></div><p class="formula">(Annual NOI ÷ minimum DSCR) ÷ annual mortgage constant</p><p class="numbers" id="dscr-detail">—</p></article>
+<article class="metric" id="ltc-row"><div class="row"><h3>LTC limit</h3><output id="ltc-limit">—</output></div><p class="formula">Total project cost × maximum LTC</p><p class="numbers" id="ltc-detail">—</p></article>
+<article class="metric" id="dy-row"><div class="row"><h3>Debt yield limit</h3><output id="dy-limit">—</output></div><p class="formula">Annual NOI ÷ minimum debt yield</p><p class="numbers" id="dy-detail">—</p></article>
+</div></section></div>
+<section class="panel explain" aria-labelledby="formula-heading"><h2 id="formula-heading">How to read the limits</h2>
+<div><strong>Maximum loan</strong> = minimum of the DSCR, LTC, and debt yield caps.</div>
+<p>The <strong>annual mortgage constant</strong> is annual debt service per dollar borrowed. For amortizing debt it equals 12 × r ÷ [1 − (1 + r)<sup>−n</sup>], where r is the monthly rate and n is the number of payments. At 0% it is 12 ÷ n. For interest-only debt, it equals the annual rate.</p>
+<p><strong>Try it:</strong> Lower the rate from 6% to 5%. The DSCR limit rises, but the other two limits stay the same. Which test binds now?</p>
+<p class="fine">Illustrative only. Uses the three tests shown, not a lender quote. It does not model LTV, draw timing, fees, reserves, or a balloon payment. At 0% interest-only, the DSCR test places no cap because scheduled debt service is zero.</p>
+</section><noscript><p>Enable JavaScript to use the calculator. The formulas are shown above.</p></noscript></main>
+<footer><div class="container footer-content">
+<span>Matthew Ong &middot; Real Estate &amp; Economic Analysis</span>
+<div class="footer-links"><a href="https://www.linkedin.com/in/matthewong01/">LinkedIn</a><span>&middot;</span><a href="https://github.com/MatthewOng01">GitHub</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="See how leverage changes property and equity returns.">
+<title>Levered vs. Unlevered Returns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script src="../assets/finance.js" defer></script>
+<script src="../assets/ui.js" defer></script>
+<script src="../assets/ui.js" defer></script>
+<script src="./returns.js" defer></script>
+</head>
+<body class="loan-calculator" data-tool="returns">
+<nav class="back-nav" aria-label="Calculator navigation"><div class="container"><a class="back-link" href="../index.html">← All calculators</a></div></nav>
+<header><div class="container container--prose"><p class="eyebrow">Capital Markets · Investing</p><h1>Levered vs. Unlevered Returns</h1><p class="writeup-subtitle">See what debt does to the same deal.</p></div></header>
+<main class="container calc-content">
+<div class="layout">
+<section class="panel" aria-labelledby="inputs-heading"><div class="top"><h2 id="inputs-heading">Deal assumptions</h2><button type="reset" form="assumptions">Reset example</button></div>
+<form id="assumptions" novalidate><div class="fields">
+<div class="field"><label for="price">Purchase price ($)</label><input id="price" type="number" inputmode="decimal" min=".01" step="any" value="10000000" required></div>
+<div class="field"><label for="noi">Year 1 NOI ($)</label><input id="noi" type="number" inputmode="decimal" min="0" step="any" value="550000" required></div>
+<div class="field"><label for="growth">Annual NOI growth (%)</label><input id="growth" type="number" inputmode="decimal" min="-99" max="100" step="any" value="2" required></div>
+<div class="field"><label for="hold">Hold period (years)</label><input id="hold" type="number" inputmode="decimal" min="1" max="30" step="1" value="5" required></div>
+<div class="field"><label for="exit-cap">Exit cap rate (%)</label><input id="exit-cap" type="number" inputmode="decimal" min=".01" max="100" step="any" value="6" required></div>
+<div class="field"><label for="sale-cost">Selling costs (% of sale price)</label><input id="sale-cost" type="number" inputmode="decimal" min="0" max="100" step="any" value="2" required></div>
+<div class="field"><label for="ltv">Loan-to-value at purchase (%)</label><input id="ltv" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="65" required></div>
+<div class="field"><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="6" required></div>
+<div class="field"><label for="years">Amortization (years)</label><input id="years" type="number" inputmode="decimal" min="1" max="50" step="1" value="30" required></div>
+<div class="field"><label for="mode">Payment type</label><select id="mode"><option value="amort">Amortizing</option><option value="io">Interest-only</option></select></div>
+</div><p id="validation" class="status" role="status"></p></form></section>
+<section class="panel" aria-labelledby="returns-heading"><h2 id="returns-heading">Returns comparison</h2>
+<div class="data-table"><table><thead><tr><th scope="col">Metric</th><th scope="col">Unlevered</th><th scope="col">Levered</th></tr></thead><tbody><tr><th scope="row">Initial cash invested</th><td id="u-initial">—</td><td id="l-initial">—</td></tr><tr><th scope="row">IRR</th><td id="u-irr">—</td><td id="l-irr">—</td></tr><tr><th scope="row">Equity multiple</th><td id="u-multiple">—</td><td id="l-multiple">—</td></tr></tbody></table></div>
+<p class="hint" id="irr-note"></p>
+<p><strong>Gross sale value:</strong> <span id="sale">—</span><br><strong>Selling costs:</strong> <span id="costs">—</span><br><strong>Loan payoff:</strong> <span id="payoff">—</span><br><strong>Net equity sale proceeds:</strong> <span id="equity-sale">—</span></p>
+</section>
+</div>
+<section class="panel explain" aria-labelledby="schedule-heading"><h2 id="schedule-heading">Cash flow by year</h2>
+<div class="data-table"><table><thead><tr><th scope="col">Year</th><th scope="col">NOI</th><th scope="col">Debt service</th><th scope="col">Unlevered cash flow</th><th scope="col">Levered cash flow</th></tr></thead><tbody id="schedule"></tbody></table></div>
+<p class="fine">Year 0 is cash invested. The last year includes the sale. Negative numbers are cash outflows.</p></section>
+<section class="panel explain" aria-labelledby="formula-heading"><h2 id="formula-heading">How the returns are calculated</h2>
+<p><strong>Operations:</strong> Year t NOI = Year 1 NOI × (1 + NOI growth)<sup>t−1</sup>. Unlevered operating cash flow = NOI. Levered operating cash flow = NOI − debt service.</p>
+<p><strong>Sale:</strong> Gross sale value = Year after exit NOI ÷ exit cap rate. Deduct selling costs for unlevered sale proceeds; deduct the outstanding loan balance as well for levered proceeds.</p>
+<p><strong>Year 0:</strong> Unlevered cash flow = −purchase price. Levered cash flow = −(purchase price − original loan). Original loan = purchase price × LTV.</p>
+<p><strong>IRR:</strong> The annual rate that makes Σ CF<sub>t</sub> ÷ (1 + IRR)<sup>t</sup> = 0. Equity multiple = sum of positive cash flows ÷ absolute sum of negative cash flows, including any later net cash contributions.</p>
+<p><strong>Try it:</strong> Increase the exit cap rate from 6% to 7% without changing NOI. Compare the drop in the two IRRs.</p>
+<p class="fine">Illustrative, annual end-of-year, pre-tax model. Assumes full loan funding at acquisition, a constant rate, and no maturity before sale. Excludes capex, reserves, taxes, financing fees, and purchase closing costs. A negative sale value is outside this model.</p>
+</section><noscript><p>Enable JavaScript to calculate returns.</p></noscript>
+</main>
+<footer><div class="container footer-content">
+<span>Matthew Ong &middot; Real Estate &amp; Economic Analysis</span>
+<div class="footer-links"><a href="https://www.linkedin.com/in/matthewong01/">LinkedIn</a><span>&middot;</span><a href="https://github.com/MatthewOng01">GitHub</a></div>
+</div></footer>
+</body>
+</html>

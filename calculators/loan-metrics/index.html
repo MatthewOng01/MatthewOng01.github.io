@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Adjust commercial real estate loan assumptions and see DSCR, loan-to-cost, and debt yield update in real time.">
+<title>Loan Sizing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script src="../assets/finance.js" defer></script>
+<script src="../assets/ui.js" defer></script>
+<script src="../assets/tools.js" defer></script>
+</head>
+<body class="loan-calculator" data-tool="metrics">
+<nav class="back-nav" aria-label="Calculator navigation"><div class="container"><a class="back-link" href="../index.html">← All calculators</a></div></nav>
+<header><div class="container container--prose">
+<p class="eyebrow">Capital Markets · Underwriting</p>
+<h1>Loan Sizing</h1>
+<p class="writeup-subtitle">Test the lending ratios on a proposed loan.</p>
+<div class="tool-badges" aria-label="Topics"><span class="badge badge--sans">CRE Lending</span><span class="badge badge--sans">Financial Analysis</span></div>
+</div></header>
+<main class="container calc-content">
+<div class="layout">
+<section class="panel" aria-labelledby="inputs-heading">
+<div class="top"><h2 id="inputs-heading">Deal assumptions</h2><button type="reset" form="assumptions">Reset example</button></div>
+<form id="assumptions" novalidate>
+<div class="fields">
+<div class="field"><label for="noi">Annual NOI ($)</label><input id="noi" type="number" inputmode="decimal" step="any" value="550000" required><p class="hint">Underwritten net operating income</p></div>
+<div class="field"><label for="loan">Loan amount ($)</label><input id="loan" type="number" inputmode="decimal" step="any" min="0.01" value="6000000" required></div>
+<div class="field"><label for="cost">Total project cost ($)</label><input id="cost" type="number" inputmode="decimal" step="any" min="0.01" value="10000000" required><p class="hint">Lender-eligible cost, not market value</p></div>
+<div class="field"><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="6" required></div>
+<div class="field"><label for="mode">Payment type</label><select id="mode"><option value="amort">Amortizing</option><option value="io">Interest-only</option></select></div>
+<div class="field"><label for="years">Amortization (years)</label><input id="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="30" required><p class="hint" id="term-hint">Payment schedule, not maturity</p></div>
+</div><p id="validation" class="status" role="status"></p>
+</form></section>
+<section aria-label="Loan metrics" aria-live="polite" aria-atomic="true">
+<div class="panel debt"><div class="row"><h2>Annual debt service</h2><strong id="annual">—</strong></div><p class="sub" id="payment-note">Monthly payment × 12</p></div>
+<div class="results">
+<article class="metric"><div class="row"><h3>DSCR · Debt-service coverage ratio</h3><output id="dscr">—</output></div><p class="formula">Annual NOI ÷ annual debt service</p><p class="numbers" id="dscr-math">—</p></article>
+<article class="metric"><div class="row"><h3>LTC · Loan-to-cost</h3><output id="ltc">—</output></div><p class="formula">Loan amount ÷ total project cost</p><p class="numbers" id="ltc-math">—</p></article>
+<article class="metric"><div class="row"><h3>Debt yield</h3><output id="dy">—</output></div><p class="formula">Annual NOI ÷ loan amount</p><p class="numbers" id="dy-math">—</p></article>
+</div></section></div>
+<section class="panel explain" aria-labelledby="formula-heading"><h2 id="formula-heading">How debt service is calculated</h2>
+<p>For an amortizing loan with level monthly payments:</p><div><strong>Annual debt service</strong> = 12 × L × r ÷ [1 − (1 + r)<sup>−n</sup>]</div>
+<p><strong>L</strong> = loan amount; <strong>r</strong> = annual interest rate as a decimal ÷ 12; <strong>n</strong> = amortization years × 12. At 0% interest, annual debt service is 12 × L ÷ n.</p>
+<p><strong>Interest-only:</strong> Annual debt service = loan amount × annual interest rate. At 0% interest-only there’s no scheduled debt service, so DSCR is not defined.</p>
+<p><strong>Try raising the rate:</strong> DSCR falls, but LTC and debt yield stay the same if NOI, loan amount, and cost don’t change.</p>
+<p class="fine">Illustrative underwriting only. Assumes a constant rate and full loan balance at the start; excludes fees, staged draws, and any balloon payment. Enter an all-in rate if modeling floating-rate debt.</p>
+</section><noscript><p>Enable JavaScript to use the calculator. The formulas are shown above.</p></noscript></main>
+<footer><div class="container footer-content">
+<span>Matthew Ong &middot; Real Estate &amp; Economic Analysis</span>
+<div class="footer-links"><a href="https://www.linkedin.com/in/matthewong01/">LinkedIn</a><span>&middot;</span><a href="https://github.com/MatthewOng01">GitHub</a></div>
+</div></footer>
+</body>
+</html>
