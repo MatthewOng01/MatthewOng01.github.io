@@ -6,7 +6,111 @@
   <title>Matthew Ong · Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    section.dashboard-feature {
+      position: relative;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      max-width: 52rem;
+      margin: 1.5rem auto 0;
+      padding: 1rem clamp(1rem, 3vw, 2rem);
+      border: 1px solid #d4d7db;
+      border-radius: 10px;
+      background: #fff;
+      text-align: left;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    section.dashboard-feature:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(26, 58, 92, 0.08);
+    }
+
+    .dashboard-feature h2 {
+      margin: 0;
+      font: 700 clamp(1.2rem, 3vw, 1.55rem)/1.25 "Playfair Display", Georgia, serif;
+    }
+
+    .dashboard-feature p {
+      margin: 0.35rem 0 0;
+    }
+
+    .dashboard-feature a {
+      flex: none;
+      color: #123a55;
+      text-decoration: underline;
+    }
+
+    /* Stretch the link over the whole card. */
+    .dashboard-feature a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .dashboard-feature a:focus-visible {
+      outline: none;
+    }
+
+    .dashboard-feature:has(a:focus-visible) {
+      outline: 2px solid #123a55;
+      outline-offset: 3px;
+    }
+
+    .portfolio-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(100%, 14rem);
+      box-sizing: border-box;
+      margin: 2.5rem auto 0;
+      border: 1px solid #cad2da;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .portfolio-switch button {
+      min-height: 44px;
+      padding: 0.45rem;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #123a55;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .portfolio-switch button[aria-pressed="true"] {
+      background: #123a55;
+      color: #fff;
+    }
+
+    .portfolio-switch button:focus-visible {
+      outline: 2px solid #123a55;
+      outline-offset: 3px;
+    }
+
+    section.portfolio-panel {
+      padding-top: 2rem;
+      border-bottom: none;
+    }
+
+    .portfolio-switch[hidden],
+    .portfolio-panel[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 40rem) {
+      section.dashboard-feature {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
   <script src="project-filter.js" defer></script>
+  <script src="js/site.js" defer></script>
 </head>
 
 <body>
@@ -16,9 +120,10 @@
     <p class="eyebrow">Portfolio</p>
     <h1>Matthew Ong</h1>
    <p class="bio">
-I'm Matthew Ong, an economist with an M.S. from Texas A&M, focused on commercial real estate. I use financial modeling and econometrics to answer practical questions about property value, risk and markets.</p>
+I'm Matthew Ong, an economist with an M.S. from Texas A&M, focused on commercial real estate. I use financial modeling and econometrics to answer practical questions about property value, risk and markets.
+</p>
 <p class="bio">
- I'm seeking entry-level CRE analyst roles in the Kansas City area.
+I'm seeking entry-level CRE analyst roles in the Kansas City area.
   </p>
     <div class="skills">
       <span class="skill-tag">Excel</span>
@@ -34,13 +139,27 @@ I'm Matthew Ong, an economist with an M.S. from Texas A&M, focused on commercial
   <a href="https://www.linkedin.com/in/matthewong01" target="_blank">LinkedIn</a>
   <a href="mailto:matthew.ong78@gmail.com">Email</a>
 </div>
+    <section class="dashboard-feature" aria-labelledby="dashboard-title">
+      <div>
+        <h2 id="dashboard-title">CRE &amp; Macroeconomic Dashboard</h2>
+        <p>Track interest rates, inflation, and commercial real estate indicators.</p>
+      </div>
+      <!-- Replace # with the dashboard URL when it is ready. -->
+      <a href="#">View dashboard →</a>
+    </section>
   </div>
 </header>
 
 <main class="container">
 
-  <section>
-    <h2>Projects</h2>
+  <!-- Shown by js/site.js, which switches between the two panels below. -->
+  <div class="portfolio-switch" role="group" aria-label="Choose projects or blog" hidden>
+    <button type="button" aria-controls="projects-panel" aria-pressed="true">Projects</button>
+    <button type="button" aria-controls="blog-panel" aria-pressed="false">Blog</button>
+  </div>
+
+  <section id="projects-panel" class="portfolio-panel" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
     <div class="project-filters" role="group" aria-label="Filter projects by tag" hidden>
       <button type="button" data-tag="market-research" aria-pressed="false">Market Research</button>
       <button type="button" data-tag="economic-theory" aria-pressed="false">Economic Theory</button>
@@ -170,6 +289,12 @@ I'm Matthew Ong, an economist with an M.S. from Texas A&M, focused on commercial
         </div>
       </article>
     </div>
+  </section>
+
+  <section id="blog-panel" class="portfolio-panel" aria-labelledby="blog-title">
+    <h2 id="blog-title">Blog</h2>
+    <!-- Replace this line with post cards when the first post is ready. -->
+    <p>Posts coming soon.</p>
   </section>
 
 </main>
